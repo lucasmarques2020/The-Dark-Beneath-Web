@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Nau (Etapa 32M-C): casco alto com castelos de proa e popa, três mastros com velas redondas e flâmula. Distinta da
+       galé (remos). Desenho próprio do projeto; branco sobre transparente. -->
+  <g fill="#ffffff">
+    <path d="M40 330 H472 L438 404 Q256 438 80 404 Z"/>
+    <path d="M60 300 H150 V330 H60 Z M376 290 H460 V330 H376 Z"/>
+    <rect x="146" y="96" width="10" height="234"/>
+    <rect x="252" y="56" width="12" height="274"/>
+    <rect x="354" y="110" width="10" height="220"/>
+    <path d="M104 126 Q151 116 198 126 Q206 170 198 212 Q151 202 104 212 Q96 170 104 126 Z"/>
+    <path d="M110 226 Q151 218 192 226 Q198 258 192 288 Q151 280 110 288 Q104 258 110 226 Z"/>
+    <path d="M200 84 Q258 72 316 84 Q326 136 316 186 Q258 174 200 186 Q190 136 200 84 Z"/>
+    <path d="M206 200 Q258 190 310 200 Q318 244 310 288 Q258 278 206 288 Q198 244 206 200 Z"/>
+    <path d="M318 140 Q359 132 400 140 Q406 180 400 218 Q359 210 318 218 Q312 180 318 140 Z"/>
+    <path d="M324 232 Q359 226 394 232 Q398 258 394 284 Q359 278 324 284 Q320 258 324 232 Z"/>
+    <path d="M264 58 L330 72 L264 86 Z"/>
+    <path d="M100 440 Q180 424 256 440 Q332 456 412 440 L412 452 Q332 468 256 452 Q180 436 100 452 Z"/>
+  </g>
+</svg>

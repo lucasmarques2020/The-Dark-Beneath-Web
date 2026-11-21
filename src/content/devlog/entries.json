@@ -1,0 +1,96 @@
+[
+  {
+    "slug": "corpo-do-kraken",
+    "date": "2026-11-21",
+    "stage": "32M.4",
+    "title": "O corpo do Kraken ganha esqueleto",
+    "summary": "A escultura do Kraken, até aqui estática, recebeu um esqueleto de 20 ossos e seis animações feitas à mão. O corpo agora respira, recua ao ser atingido, se ergue do fundo e se contrai ao agarrar.",
+    "changes": [
+      "Esqueleto com o corpo, o manto e as raízes dos oito braços.",
+      "Seis animações: respirar, contrair, emergir, submergir, recuar e ameaçar (cinco ligadas ao jogo).",
+      "Preparação para trocar casas, armazéns e vegetação por modelos profissionais."
+    ],
+    "availability": "desenvolvimento",
+    "image": { "key": "bestiario/kraken", "alt": "Ilustração a tinta do Kraken, do Bestiário do jogo" }
+  },
+  {
+    "slug": "progressao-naval",
+    "date": "2026-11-21",
+    "stage": "32M.3",
+    "title": "Todo mundo tem um Tratado de Construção Naval",
+    "summary": "O conhecimento que libera a nau existe agora em todo arquipélago, numa ilha próxima e alcançável de barco. As torres e os arpões passaram a responder aos tentáculos expostos do Kraken.",
+    "changes": [
+      "Tratado de Construção Naval garantido em todo mundo, inclusive em partidas salvas antes da mudança.",
+      "Torres e arpões miram a parte exposta do Kraken, sem aumentar o alcance.",
+      "Espuma do oceano com ciclo de vida: nasce, se rasga e some.",
+      "Rochas com musgo no interior úmido das ilhas."
+    ],
+    "availability": "desenvolvimento",
+    "image": { "key": "galeria/kraken-ameaca", "alt": "Captura de desenvolvimento: o Kraken na baía da ilha inicial" }
+  },
+  {
+    "slug": "biblioteca-e-livros",
+    "date": "2026-11-21",
+    "stage": "32M.1",
+    "title": "A Biblioteca e os livros do mundo",
+    "summary": "A Biblioteca ganhou um modelo profissional, os Bestiários viraram livros mágicos e os manuscritos, livros abertos. As praias receberam naufrágios e rochas com musgo; o mar, ondas de verdade.",
+    "changes": [
+      "Biblioteca com o modelo Medieval House e peças próprias.",
+      "Bestiários e manuscritos com modelos novos, um tom por tipo.",
+      "Naufrágios nas praias e nos recifes.",
+      "Normal e espuma de ondas reais no mar aberto."
+    ],
+    "availability": "publicada",
+    "image": { "key": "textura/pergaminho", "alt": "Pergaminho da interface do jogo" }
+  },
+  {
+    "slug": "biblioteca-armas-e-muralhas",
+    "date": "2026-11-20",
+    "stage": "32L",
+    "title": "Armas, Biblioteca, muralhas e portos",
+    "summary": "A forja passou a fazer lança, arpão e arco; a Biblioteca guarda os Bestiários recuperados; muralhas, portões e o cais em três níveis deram forma à vila.",
+    "changes": ["Arco e armas em três níveis.", "Bestiários e Biblioteca.", "Cais em três níveis.", "Ondas na costa e no mar."],
+    "availability": "anterior",
+    "image": { "key": "galeria/vila-dia", "alt": "Captura de desenvolvimento: a vila de dia" }
+  },
+  {
+    "slug": "natacao-e-embarcacoes",
+    "date": "2026-11-20",
+    "stage": "32H",
+    "title": "Nadar, a galé e a nau",
+    "summary": "As pessoas aprenderam a nadar e a vadear; a galé e a nau entraram no mar, e o Kraken passou a ameaçar a costa com a boca aberta no oceano.",
+    "changes": ["Natação de ponta a ponta.", "Galé e nau.", "Kraken na costa e no mar aberto."],
+    "availability": "anterior",
+    "image": { "key": "galeria/mar-aberto", "alt": "Captura de desenvolvimento: mar aberto ao redor da ilha" }
+  },
+  {
+    "slug": "som-e-mar",
+    "date": "2026-11-19",
+    "stage": "32E",
+    "title": "O som do mar e das criaturas",
+    "summary": "O oceano, as tempestades e cada criatura ganharam som próprio, com uma mixagem que deixa o perigo ser ouvido antes de ser visto.",
+    "changes": ["Sons das criaturas, do mar e da tempestade.", "Mixagem da partida."],
+    "availability": "anterior",
+    "image": { "key": "galeria/tempestade", "alt": "Captura de desenvolvimento: tempestade sobre a vila" }
+  },
+  {
+    "slug": "ambiente-e-hub",
+    "date": "2026-11-15",
+    "stage": "32C",
+    "title": "Arte do ambiente e o menu inicial",
+    "summary": "Oceano, costa, terreno, vegetação e luz foram refeitos; o menu inicial ganhou um porto noturno em camadas, com a galé e os tentáculos.",
+    "changes": ["Oceano, costa e terreno.", "Luz do dia, do entardecer, da noite e da tempestade.", "Menu inicial em camadas."],
+    "availability": "anterior",
+    "image": { "key": "galeria/entardecer", "alt": "Captura de desenvolvimento: a ilha ao entardecer" }
+  },
+  {
+    "slug": "interface",
+    "date": "2026-11-13",
+    "stage": "31",
+    "title": "Uma interface que parece o mar",
+    "summary": "A interface foi reformulada em tons de petróleo e ouro envelhecido, com o Bestiário em pergaminho e o minimapa em moldura de bússola.",
+    "changes": ["HUD e painéis reformulados.", "Bestiário com ilustrações a tinta."],
+    "availability": "anterior",
+    "image": { "key": "galeria/hud-casa", "alt": "Captura de desenvolvimento: HUD com uma casa selecionada" }
+  }
+]

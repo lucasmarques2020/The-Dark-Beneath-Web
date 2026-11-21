@@ -1,0 +1,14 @@
+// Créditos dos materiais usados NO SITE (o jogo tem a lista completa em CREDITOS.md).
+export const credits = [
+  { what: "Ícones da interface", who: "Delapouite e Lorc — game-icons.net", license: "CC BY 3.0", url: "https://game-icons.net", note: "Fundo removido; cor aplicada pelo site." },
+  { what: "Ilustrações do Kraken", who: "Derivadas de “Thal'Zuur – monster octopus”, de Brian Trepanier", license: "CC BY 4.0", url: "https://sketchfab.com/3d-models/thalzuur-monster-octopus-8819016edb3540dd812e4b92791c9698", note: "Escultura remalhada e ilustrada a tinta para o Bestiário." },
+  { what: "Fonte Cinzel", who: "Natanael Gama", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/specimen/Cinzel", note: "Títulos." },
+  { what: "Fonte Source Serif 4", who: "Frank Grießhammer / Adobe", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/specimen/Source+Serif+4", note: "Textos." },
+  { what: "Fonte IM Fell English", who: "Igino Marini", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/specimen/IM+Fell+English", note: "Bestiário e manuscritos." },
+  { what: "Biblioteca (no jogo)", who: "“Medieval house”, de DoniTodorov", license: "CC BY 4.0", url: "https://sketchfab.com/3d-models/medieval-house-a8ad9d2723444b1b8ac054c232e61f12", note: "Citado no diário de desenvolvimento." },
+];
+
+export const ownMaterials = [
+  "Capturas de tela, ilustrações do Bestiário (exceto o Kraken, acima), arte do menu inicial e pergaminho: produzidos no próprio projeto.",
+  "Textos do Bestiário: do próprio jogo. Os pontos fracos das criaturas não são publicados.",
+];

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Etapa 32L: ícone próprio do arco (desenho do projeto). -->
+<path fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" d="M150 56 C 330 120 392 182 456 362"/>
+<path fill="none" stroke="#fff" stroke-width="8" d="M150 56 L 456 362"/>
+<path fill="#fff" d="M64 448 L 330 182 L 344 196 L 78 462 Z"/>
+<path fill="#fff" d="M352 160 L 404 140 L 384 192 Z"/>
+<path fill="#fff" d="M64 448 L 40 430 L 58 418 Z M64 448 L 82 472 L 94 454 Z"/>
+</svg>

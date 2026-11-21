@@ -1,0 +1,45 @@
+{
+  "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
+  "atual": "32m1",
+  "desenvolvimento": {
+    "head": "2c9a38e",
+    "etapa": "32M.4",
+    "data": "2026-11-21",
+    "nota": "Código mais recente, ainda sem pacote. As novidades da 32M.2 em diante não estão em nenhuma versão para download."
+  },
+  "versoes": [
+    {
+      "id": "32m1",
+      "nome": "Teste interno 32M.1",
+      "etapa": "32M.1",
+      "head": "1d1c6a1",
+      "data": "2026-11-21",
+      "canal": "acesso-antecipado-privado",
+      "status": "aguardando-liberacao",
+      "resumo": "Biblioteca com modelo profissional, novos livros e Bestiários, rochas com musgo, naufrágios nas praias e mapas reais de ondas no oceano.",
+      "mudancas": [
+        "Biblioteca com o modelo Medieval House e peças próprias (placa, bandeira, lanternas, mesa de estudo).",
+        "Bestiários como livros mágicos e manuscritos como livros abertos, com tons por tipo.",
+        "Rochas com musgo de fotogrametria pela costa.",
+        "Naufrágios nas praias e recifes com três modelos de embarcação abandonada.",
+        "Normal e espuma de ondas reais no mar aberto."
+      ],
+      "requisitos": [
+        "Linux x86_64 (AppImage).",
+        "Requisitos mínimos e recomendados ainda em avaliação."
+      ],
+      "pacotes": [
+        {
+          "plataforma": "linux-x64",
+          "formato": "AppImage",
+          "arquivo": "TheDarkBeneath-linux-x86_64-1d1c6a1-32m1-test.AppImage",
+          "tamanho_bytes": 312543736,
+          "sha256": "b4e4125c57dfe521497b08cbf7fbae8f748429720fb3336def6815e5eb38e955",
+          "publicado": false
+        },
+        { "plataforma": "windows-x64", "formato": "Executável", "publicado": false, "indisponivel": "Em breve" },
+        { "plataforma": "macos", "formato": "Aplicativo", "publicado": false, "indisponivel": "Sem previsão" }
+      ]
+    }
+  ]
+}

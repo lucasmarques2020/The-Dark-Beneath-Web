@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Ícone próprio (Pacote 3, 2026-10-30): plantação — três hastes de grão sobre sulcos. Criação original do projeto. -->
+<g fill="#fff">
+<path d="M40 430c70-26 150-38 216-38s146 12 216 38l-10 28c-66-24-140-36-206-36s-140 12-206 36z"/>
+<path d="M80 486c58-20 118-28 176-28s118 8 176 28l-8 22c-56-18-112-26-168-26s-112 8-168 26z"/>
+<rect x="246" y="150" width="20" height="260" rx="8"/>
+<rect x="150" y="210" width="16" height="200" rx="7" transform="rotate(-12 158 310)"/>
+<rect x="346" y="210" width="16" height="200" rx="7" transform="rotate(12 354 310)"/>
+<g id="e">
+<ellipse cx="256" cy="80" rx="18" ry="42"/>
+<ellipse cx="226" cy="140" rx="16" ry="36" transform="rotate(-30 226 140)"/>
+<ellipse cx="286" cy="140" rx="16" ry="36" transform="rotate(30 286 140)"/>
+<ellipse cx="226" cy="200" rx="16" ry="34" transform="rotate(-30 226 200)"/>
+<ellipse cx="286" cy="200" rx="16" ry="34" transform="rotate(30 286 200)"/>
+</g>
+<use href="#e" transform="translate(-112 104) scale(0.82) rotate(-12 256 160)"/>
+<use href="#e" transform="translate(158 112) scale(0.82) rotate(12 256 160)"/>
+</g>
+</svg>

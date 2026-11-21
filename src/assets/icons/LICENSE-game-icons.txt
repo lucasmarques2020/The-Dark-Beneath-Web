@@ -1,0 +1,13 @@
+Ícones de game-icons.net (https://game-icons.net), repositório github.com/game-icons/icons.
+Licença: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Autores dos ícones usados:
+- Delapouite (https://delapouite.com): wood-pile, stone-pile, berries-bowl, meeple-group, book-cover,
+  kraken-tentacle, family-house, warehouse, wooden-pier, watchtower, stone-wall, gate, person,
+  fishing-boat, exit-door, spell-book
+- Lorc (https://lorcblog.blogspot.com): metal-bar, scroll-unfurled, lightning-storm, anvil, knapsack,
+  galleon, barbed-spear, harpoon-chain
+- Sbed (https://opengameart.org/content/95-game-icons): cancel
+
+Alteração: removido o fundo preto de cada ícone (só o desenho, em branco, para ser colorido no jogo).

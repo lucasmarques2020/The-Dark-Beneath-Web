@@ -1,0 +1,457 @@
+{
+ "hero/vila": [
+  {
+   "src": "/images/hero/vila-960.webp",
+   "w": 960,
+   "h": 338
+  },
+  {
+   "src": "/images/hero/vila-1600.webp",
+   "w": 1600,
+   "h": 563
+  }
+ ],
+ "hero/gale": [
+  {
+   "src": "/images/hero/gale-480.webp",
+   "w": 480,
+   "h": 393
+  },
+  {
+   "src": "/images/hero/gale-767.webp",
+   "w": 767,
+   "h": 628
+  }
+ ],
+ "hero/tentaculo_folha": [
+  {
+   "src": "/images/hero/tentaculo_folha-1680.webp",
+   "w": 1680,
+   "h": 1024
+  }
+ ],
+ "hero/tentaculo": [
+  {
+   "src": "/images/hero/tentaculo-280.webp",
+   "w": 280,
+   "h": 256
+  },
+  {
+   "src": "/images/hero/tentaculo-560.webp",
+   "w": 560,
+   "h": 512
+  }
+ ],
+ "textura/pergaminho": [
+  {
+   "src": "/images/textura/pergaminho-800.webp",
+   "w": 800,
+   "h": 460
+  },
+  {
+   "src": "/images/textura/pergaminho-1600.webp",
+   "w": 1600,
+   "h": 920
+  }
+ ],
+ "bestiario/kraken": [
+  {
+   "src": "/images/bestiario/kraken-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/kraken-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/kraken_silhueta": [
+  {
+   "src": "/images/bestiario/kraken_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/trench_serpent": [
+  {
+   "src": "/images/bestiario/trench_serpent-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/trench_serpent-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/trench_serpent_silhueta": [
+  {
+   "src": "/images/bestiario/trench_serpent_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/abyss_herald": [
+  {
+   "src": "/images/bestiario/abyss_herald-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/abyss_herald-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/abyss_herald_silhueta": [
+  {
+   "src": "/images/bestiario/abyss_herald_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/drowned_wraith": [
+  {
+   "src": "/images/bestiario/drowned_wraith-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/drowned_wraith-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/drowned_wraith_silhueta": [
+  {
+   "src": "/images/bestiario/drowned_wraith_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/coral_colossus": [
+  {
+   "src": "/images/bestiario/coral_colossus-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/coral_colossus-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/coral_colossus_silhueta": [
+  {
+   "src": "/images/bestiario/coral_colossus_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/tide_widow": [
+  {
+   "src": "/images/bestiario/tide_widow-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/tide_widow-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/tide_widow_silhueta": [
+  {
+   "src": "/images/bestiario/tide_widow_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/titan_crab": [
+  {
+   "src": "/images/bestiario/titan_crab-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/titan_crab-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/titan_crab_silhueta": [
+  {
+   "src": "/images/bestiario/titan_crab_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/abyssal": [
+  {
+   "src": "/images/bestiario/abyssal-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/abyssal-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/abyssal_silhueta": [
+  {
+   "src": "/images/bestiario/abyssal_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/guardian": [
+  {
+   "src": "/images/bestiario/guardian-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/guardian-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/guardian_silhueta": [
+  {
+   "src": "/images/bestiario/guardian_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/deep_spawn": [
+  {
+   "src": "/images/bestiario/deep_spawn-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/deep_spawn-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/deep_spawn_silhueta": [
+  {
+   "src": "/images/bestiario/deep_spawn_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/hull_swallower": [
+  {
+   "src": "/images/bestiario/hull_swallower-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/hull_swallower-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/hull_swallower_silhueta": [
+  {
+   "src": "/images/bestiario/hull_swallower_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/fosse_leviathan": [
+  {
+   "src": "/images/bestiario/fosse_leviathan-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/fosse_leviathan-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/fosse_leviathan_silhueta": [
+  {
+   "src": "/images/bestiario/fosse_leviathan_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "bestiario/siren": [
+  {
+   "src": "/images/bestiario/siren-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/siren-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/siren_silhueta": [
+  {
+   "src": "/images/bestiario/siren_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "galeria/vila-dia": [
+  {
+   "src": "/images/galeria/vila-dia-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/vila-dia-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/vila-dia-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/vila-noite": [
+  {
+   "src": "/images/galeria/vila-noite-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/vila-noite-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/vila-noite-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/tempestade": [
+  {
+   "src": "/images/galeria/tempestade-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/tempestade-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/tempestade-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/kraken-ameaca": [
+  {
+   "src": "/images/galeria/kraken-ameaca-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/kraken-ameaca-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/kraken-ameaca-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/ameaca-perto": [
+  {
+   "src": "/images/galeria/ameaca-perto-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/ameaca-perto-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/ameaca-perto-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/mata": [
+  {
+   "src": "/images/galeria/mata-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/mata-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/mata-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/mar-aberto": [
+  {
+   "src": "/images/galeria/mar-aberto-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/mar-aberto-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/mar-aberto-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/entardecer": [
+  {
+   "src": "/images/galeria/entardecer-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/entardecer-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/entardecer-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "galeria/hud-casa": [
+  {
+   "src": "/images/galeria/hud-casa-640.webp",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "/images/galeria/hud-casa-1280.webp",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "src": "/images/galeria/hud-casa-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ]
+}
