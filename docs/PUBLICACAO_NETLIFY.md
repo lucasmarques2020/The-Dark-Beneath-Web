@@ -1,6 +1,7 @@
 # Publicação no Netlify
 
-**Nada foi publicado.** Não há conta vinculada nem repositório remoto. Publicar exige a sua ação.
+**Repositório:** `github.com/lucasmarques2020/The-Dark-Beneath-Web` (branch `main`, criado pela pessoa em 2026-11-21).
+O site no Netlify é configurado pela pessoa.
 
 ## Antes do primeiro deploy
 
