@@ -13,7 +13,7 @@ import { exploration, knowledge, objectives, phases, skills } from "@/content/ga
 
 <template>
   <div>
-    <PageIntro eyebrow="Gameplay" title="Construir, aprender, navegar, sobreviver" image="galeria/vila-dia">
+    <PageIntro eyebrow="Gameplay" title="Construir, aprender, navegar, sobreviver" image="galeria/vila">
       Estratégia em tempo real com controles familiares, sobrevivência com recursos físicos e exploração marítima com consequências.
     </PageIntro>
 

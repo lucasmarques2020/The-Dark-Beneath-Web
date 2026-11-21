@@ -25,7 +25,7 @@ Sem neon, sem gradientes "tech", pouca saturação.
 ## Tipografia (OFL 1.1, servidas pelo site)
 
 - **Cinzel:** títulos e rótulos (a mesma do jogo).
-- **Source Serif 4:** textos.
+- **Cormorant Garamond:** textos (500, corpo maior: o olho da fonte é pequeno). Escolhida em 2026-11-21.
 - **IM Fell English:** Bestiário e citações (a mesma dos manuscritos do jogo).
 
 ## Elementos
@@ -48,7 +48,9 @@ Tudo desligado com `prefers-reduced-motion`. Sem vídeo automático e sem som.
 
 ## Pendências visuais
 
-- O **logo oficial** (`logo.png`) não é usado: a origem da imagem precisa ser confirmada. Até lá, o site usa um
-  logotipo tipográfico (Cinzel) com uma marca simples (rosa e onda).
-- **Trailer:** não existe material aprovado.
-- **Vídeo do menu:** licença pendente.
+- **Logo oficial:** usado no cabeçalho, na abertura e na imagem de compartilhamento (liberado em 2026-11-21).
+- **HUB:** o vídeo do menu inicial é o fundo da abertura (sem áudio; com movimento reduzido ou economia de dados, fica
+  o quadro parado).
+- **Moldura do minimapa:** moldura circular de imagens (`FramedImage`, disco medido no alfa).
+- **Botões:** como os do menu do jogo (painel petróleo, borda de latão dupla, brilho do abismo ao passar).
+- **Trailer:** não existe ainda.

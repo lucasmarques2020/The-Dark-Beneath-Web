@@ -26,7 +26,7 @@
       "Rochas com musgo no interior úmido das ilhas."
     ],
     "availability": "desenvolvimento",
-    "image": { "key": "galeria/kraken-ameaca", "alt": "Captura de desenvolvimento: o Kraken na baía da ilha inicial" }
+    "image": { "key": "galeria/kraken-bracos", "alt": "Captura do jogo: os braços do Kraken cercam uma galé" }
   },
   {
     "slug": "biblioteca-e-livros",
@@ -41,7 +41,7 @@
       "Normal e espuma de ondas reais no mar aberto."
     ],
     "availability": "publicada",
-    "image": { "key": "textura/pergaminho", "alt": "Pergaminho da interface do jogo" }
+    "image": { "key": "galeria/biblioteca", "alt": "Captura do jogo: a Biblioteca" }
   },
   {
     "slug": "biblioteca-armas-e-muralhas",
@@ -51,7 +51,7 @@
     "summary": "A forja passou a fazer lança, arpão e arco; a Biblioteca guarda os Bestiários recuperados; muralhas, portões e o cais em três níveis deram forma à vila.",
     "changes": ["Arco e armas em três níveis.", "Bestiários e Biblioteca.", "Cais em três níveis.", "Ondas na costa e no mar."],
     "availability": "anterior",
-    "image": { "key": "galeria/vila-dia", "alt": "Captura de desenvolvimento: a vila de dia" }
+    "image": { "key": "galeria/forja", "alt": "Captura do jogo: a forja" }
   },
   {
     "slug": "natacao-e-embarcacoes",
@@ -61,7 +61,7 @@
     "summary": "As pessoas aprenderam a nadar e a vadear; a galé e a nau entraram no mar, e o Kraken passou a ameaçar a costa com a boca aberta no oceano.",
     "changes": ["Natação de ponta a ponta.", "Galé e nau.", "Kraken na costa e no mar aberto."],
     "availability": "anterior",
-    "image": { "key": "galeria/mar-aberto", "alt": "Captura de desenvolvimento: mar aberto ao redor da ilha" }
+    "image": { "key": "galeria/nau", "alt": "Captura do jogo: a nau no mar" }
   },
   {
     "slug": "som-e-mar",
@@ -71,7 +71,7 @@
     "summary": "O oceano, as tempestades e cada criatura ganharam som próprio, com uma mixagem que deixa o perigo ser ouvido antes de ser visto.",
     "changes": ["Sons das criaturas, do mar e da tempestade.", "Mixagem da partida."],
     "availability": "anterior",
-    "image": { "key": "galeria/tempestade", "alt": "Captura de desenvolvimento: tempestade sobre a vila" }
+    "image": { "key": "galeria/tempestade", "alt": "Captura do jogo: tempestade sobre a vila" }
   },
   {
     "slug": "ambiente-e-hub",
@@ -81,7 +81,7 @@
     "summary": "Oceano, costa, terreno, vegetação e luz foram refeitos; o menu inicial ganhou um porto noturno em camadas, com a galé e os tentáculos.",
     "changes": ["Oceano, costa e terreno.", "Luz do dia, do entardecer, da noite e da tempestade.", "Menu inicial em camadas."],
     "availability": "anterior",
-    "image": { "key": "galeria/entardecer", "alt": "Captura de desenvolvimento: a ilha ao entardecer" }
+    "image": { "key": "galeria/entardecer", "alt": "Captura do jogo: a vila ao entardecer" }
   },
   {
     "slug": "interface",
@@ -91,6 +91,6 @@
     "summary": "A interface foi reformulada em tons de petróleo e ouro envelhecido, com o Bestiário em pergaminho e o minimapa em moldura de bússola.",
     "changes": ["HUD e painéis reformulados.", "Bestiário com ilustrações a tinta."],
     "availability": "anterior",
-    "image": { "key": "galeria/hud-casa", "alt": "Captura de desenvolvimento: HUD com uma casa selecionada" }
+    "image": { "key": "galeria/hud-casa", "alt": "Captura do jogo: interface com uma casa selecionada" }
   }
 ]

@@ -14,7 +14,7 @@ async function forgetBrowser() {
 
 <template>
   <div>
-    <PageIntro eyebrow="Acesso antecipado privado" title="Entre a bordo" image="hero/vila">
+    <PageIntro eyebrow="Acesso antecipado privado" title="Entre a bordo" image="galeria/menu">
       O jogo está em desenvolvimento e é testado por um grupo de amigos convidados. É gratuito. Não há cadastro com senha:
       cada navegador gera uma solicitação, o desenvolvedor aprova à mão e envia uma licença individual.
     </PageIntro>

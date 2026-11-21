@@ -1,23 +1,31 @@
-// Galeria: só materiais reais e liberados (docs/CONTEUDO.md, "Materiais").
-// As capturas são de desenvolvimento (roteiro visual, 2026-11-06), anteriores à versão 32M.1: a aparência atual
-// difere em vários pontos. Espaço para novas capturas: acrescentar aqui depois de rodar `npm run images`.
+// Galeria (WEB.1.1): capturas do código ATUAL, feitas no workspace isolado (scripts/capture/capturar_site.gd), mais
+// a tela do menu inicial (HUB) e as ilustrações do Bestiário. As capturas são do desenvolvimento (etapa 32M.4), não da
+// versão para download (32M.1).
 import type { GalleryItem } from "@/types/content";
 
-const CAPTURA = "Captura de desenvolvimento · nov. 2026 (antes da 32M.1)";
+const ATUAL = "Código atual · etapa 32M.4";
 
 export const gallery: GalleryItem[] = [
-  { key: "galeria/vila-dia", title: "A vila de dia", caption: "A ilha inicial com casas, cais e um barco na baía.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/vila-noite", title: "Noite na baía", caption: "Janelas acesas e o mar escuro em volta.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/tempestade", title: "Tempestade", caption: "Chuva, neblina e os avisos de perigo.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/kraken-ameaca", title: "O Kraken na baía", caption: "A ameaça chega à costa; o minimapa acende em vermelho.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/ameaca-perto", title: "Perigo na vila", caption: "As pessoas correm para os abrigos.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/mata", title: "A mata", caption: "Vegetação tropical em volta da vila.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/mar-aberto", title: "Mar aberto", caption: "A ilha vista de longe, com o mar em volta.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/entardecer", title: "Entardecer", caption: "A luz baixa do fim do dia.", stage: CAPTURA, kind: "captura" },
-  { key: "galeria/hud-casa", title: "Interface", caption: "Uma casa selecionada e o painel de informações.", stage: CAPTURA, kind: "captura" },
-  { key: "hero/vila", title: "O porto do menu", caption: "A vila do menu inicial, renderizada dos modelos do jogo.", stage: "Arte do menu inicial (32C)", kind: "render" },
-  { key: "hero/gale", title: "A galé", caption: "A galé do menu inicial, renderizada do modelo do jogo.", stage: "Arte do menu inicial (32C)", kind: "render" },
-  { key: "bestiario/kraken", title: "Kraken", caption: "Ilustração a tinta do Bestiário. Derivada de “Thal'Zuur”, Brian Trepanier (CC BY 4.0).", stage: "Bestiário do jogo", kind: "ilustracao" },
-  { key: "bestiario/coral_colossus", title: "Colosso de coral", caption: "Ilustração a tinta do Bestiário.", stage: "Bestiário do jogo", kind: "ilustracao" },
-  { key: "bestiario/trench_serpent", title: "Serpente da fossa", caption: "Ilustração a tinta do Bestiário.", stage: "Bestiário do jogo", kind: "ilustracao" },
+  { key: "galeria/menu", title: "Menu inicial", caption: "O HUB: o porto na tempestade, o logo e o menu.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/vila", title: "A vila", caption: "Sede, casas, armazém, cais e o mar da baía.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/vila-hud", title: "A vila com a interface", caption: "Recursos, relógio do dia, perigo e o minimapa.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/vila-perto", title: "De perto", caption: "Casas e moradores trabalhando.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/vila-construcoes", title: "Construções", caption: "A vila vista do mar para a mata.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/biblioteca", title: "Biblioteca", caption: "A Biblioteca, onde ficam os Bestiários recuperados.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/sede", title: "Sede dos Sobreviventes", caption: "O coração da vila.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/forja", title: "Forja", caption: "Onde se fazem lança, arpão e arco.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/armazem", title: "Armazém", caption: "Para onde a coleta leva o que encontra.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/cais", title: "Cais", caption: "O cais no nível 3, avançando mar adentro.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/gale", title: "Galé", caption: "A galé saindo do cais.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/nau", title: "Nau", caption: "A grande embarcação de alto-mar.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/entardecer", title: "Entardecer", caption: "A luz baixa do fim do dia sobre a vila.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/noite", title: "Noite", caption: "Janelas acesas e o mar escuro em volta.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/tempestade", title: "Tempestade", caption: "Chuva e vento sobre a ilha.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/kraken-ataque", title: "O Kraken", caption: "Um braço se ergue sobre o mar na tempestade.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/kraken-bracos", title: "Os braços", caption: "O Kraken cerca uma galé.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/kraken-hud", title: "Ataque na tempestade", caption: "Com a interface: alerta e minimapa em vermelho.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/hud-pessoa", title: "Uma pessoa selecionada", caption: "Vida, energia, carga, tarefa e o que ela pode construir.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/hud-casa", title: "Uma casa nível 3", caption: "O painel da construção selecionada.", stage: ATUAL, kind: "captura" },
+  { key: "bestiario/kraken", title: "Kraken (Bestiário)", caption: "Ilustração a tinta do Bestiário. Derivada de “Thal'Zuur”, Brian Trepanier (CC BY 4.0).", stage: "Bestiário do jogo", kind: "ilustracao" },
+  { key: "bestiario/coral_colossus", title: "Colosso de coral (Bestiário)", caption: "Ilustração a tinta do Bestiário.", stage: "Bestiário do jogo", kind: "ilustracao" },
 ];

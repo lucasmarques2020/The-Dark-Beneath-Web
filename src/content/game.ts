@@ -88,13 +88,13 @@ export const resources: Resource[] = [
 ];
 
 export const buildings: Building[] = [
-  { id: "hq", name: "Sede dos Sobreviventes", icon: "sede", category: "Habitação", role: "Coração da vila: abriga e recruta.", levels: "3 níveis (básico, reforçado, avançado)", importance: "Define a capacidade inicial da vila e acelera o recrutamento ao evoluir.", status: "disponivel" },
-  { id: "house", name: "Casa", icon: "family-house", category: "Habitação", role: "Gera moradores com comida e abriga a população.", levels: "3 níveis", importance: "Cada nível aumenta o abrigo e a capacidade.", status: "disponivel", note: "Um novo modelo profissional está sendo avaliado; ainda não integrado." },
-  { id: "warehouse", name: "Armazém", icon: "warehouse", category: "Armazenamento", role: "Guarda recursos sem estragar e recebe as entregas.", levels: "3 níveis", importance: "Encurta o caminho entre a coleta e o estoque.", status: "disponivel", note: "Um novo modelo profissional aguarda aprovação; ainda não integrado." },
+  { id: "hq", image: "galeria/sede", name: "Sede dos Sobreviventes", icon: "sede", category: "Habitação", role: "Coração da vila: abriga e recruta.", levels: "3 níveis (básico, reforçado, avançado)", importance: "Define a capacidade inicial da vila e acelera o recrutamento ao evoluir.", status: "disponivel" },
+  { id: "house", image: "galeria/vila-perto", name: "Casa", icon: "family-house", category: "Habitação", role: "Gera moradores com comida e abriga a população.", levels: "3 níveis", importance: "Cada nível aumenta o abrigo e a capacidade.", status: "disponivel", note: "Um novo modelo profissional está sendo avaliado; ainda não integrado." },
+  { id: "warehouse", image: "galeria/armazem", name: "Armazém", icon: "warehouse", category: "Armazenamento", role: "Guarda recursos sem estragar e recebe as entregas.", levels: "3 níveis", importance: "Encurta o caminho entre a coleta e o estoque.", status: "disponivel", note: "Um novo modelo profissional aguarda aprovação; ainda não integrado." },
   { id: "farm", name: "Plantação", icon: "plantacao", category: "Produção", role: "Campo que dá comida a quem o cultiva.", levels: "3 níveis", importance: "Comida previsível, sem depender da mata.", status: "disponivel" },
-  { id: "forge", name: "Forja", icon: "anvil", category: "Produção", role: "Fabrica e melhora armas: lança, arpão e arco.", levels: "3 níveis", importance: "Arma a vila; o nível 3 libera as armas mais fortes.", status: "disponivel" },
-  { id: "library", name: "Biblioteca", icon: "biblioteca", category: "Conhecimento", role: "Guarda os Bestiários recuperados; o acervo é da vila, não do prédio.", levels: "Nível único", importance: "Transforma o que foi encontrado em conhecimento registrado.", status: "disponivel", note: "Evolução em três níveis planejada." },
-  { id: "dock", name: "Cais", icon: "wooden-pier", category: "Infraestrutura naval", role: "Constrói e lança as embarcações.", levels: "3 níveis (o cais cresce mar adentro)", importance: "O nível 2 libera a galé; o nível 3, a nau.", status: "disponivel" },
+  { id: "forge", image: "galeria/forja", name: "Forja", icon: "anvil", category: "Produção", role: "Fabrica e melhora armas: lança, arpão e arco.", levels: "3 níveis", importance: "Arma a vila; o nível 3 libera as armas mais fortes.", status: "disponivel" },
+  { id: "library", image: "galeria/biblioteca", name: "Biblioteca", icon: "biblioteca", category: "Conhecimento", role: "Guarda os Bestiários recuperados; o acervo é da vila, não do prédio.", levels: "Nível único", importance: "Transforma o que foi encontrado em conhecimento registrado.", status: "disponivel", note: "Evolução em três níveis planejada." },
+  { id: "dock", image: "galeria/cais", name: "Cais", icon: "wooden-pier", category: "Infraestrutura naval", role: "Constrói e lança as embarcações.", levels: "3 níveis (o cais cresce mar adentro)", importance: "O nível 2 libera a galé; o nível 3, a nau.", status: "disponivel" },
   { id: "tower", name: "Torre de vigia", icon: "watchtower", category: "Defesa", role: "Ataca sozinha o que chega perto; quem está dentro também luta.", levels: "3 níveis", importance: "Defesa da costa e abrigo; cada nível amplia alcance e visão.", status: "disponivel", note: "Mirar os tentáculos expostos do Kraken: implementado depois da 32M.1, aguardando avaliação." },
   { id: "wall", name: "Muralha", icon: "stone-wall", category: "Defesa", role: "Barra as criaturas de terra.", levels: "3 níveis", importance: "Dá forma à defesa; qualquer trecho pode virar portão.", status: "disponivel" },
   { id: "gate", name: "Portão", icon: "gate", category: "Defesa", role: "Deixa as pessoas passarem e barra as criaturas.", levels: "3 níveis", importance: "As criaturas de terra atacam o portão para entrar.", status: "disponivel" },
@@ -102,17 +102,17 @@ export const buildings: Building[] = [
 
 export const ships: Ship[] = [
   {
-    id: "boat", name: "Barco", icon: "fishing-boat", purpose: "Primeira embarcação: travessias curtas e as primeiras expedições.",
+    id: "boat", image: "galeria/cais", name: "Barco", icon: "fishing-boat", purpose: "Primeira embarcação: travessias curtas e as primeiras expedições.",
     requirements: "Cais pronto.", crew: "Pequena (4 pessoas na versão atual).", evolution: "Sobe de nível com o cais: casco mais forte, mais rápido, arpões mais longos.",
     use: "Levar pessoas a outras ilhas; a tripulação lança arpões.", difference: "A menor e mais ágil. Passa onde as outras não passam.", status: "disponivel",
   },
   {
-    id: "galley", name: "Galé", icon: "galleon", purpose: "Expedições mais longas e mais gente a bordo.",
+    id: "galley", image: "galeria/gale", name: "Galé", icon: "galleon", purpose: "Expedições mais longas e mais gente a bordo.",
     requirements: "Cais no nível 2.", crew: "Média (8 pessoas na versão atual).", evolution: "Também evolui com o cais.",
     use: "Exploração e combate no mar com mais arpões.", difference: "Mais resistente que o barco, mais lenta.", status: "disponivel",
   },
   {
-    id: "ship", name: "Nau", icon: "nau", purpose: "A grande embarcação de alto-mar.",
+    id: "ship", image: "galeria/nau", name: "Nau", icon: "nau", purpose: "A grande embarcação de alto-mar.",
     requirements: "Cais no nível 3 e alguém que saiba Construção naval.", crew: "Grande (14 pessoas na versão atual).", evolution: "Casco robusto; precisa de água funda para ser lançada.",
     use: "Expedições pesadas e enfrentamento das ameaças do alto-mar.", difference: "A maior e mais robusta; depende de um conhecimento achado na exploração.", status: "disponivel",
   },

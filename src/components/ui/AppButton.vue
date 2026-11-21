@@ -33,9 +33,11 @@ const tag = computed(() => (props.to ? RouterLink : props.href ? "a" : "button")
   transition: background var(--transicao), color var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
 }
 .botao--primario {
-  background: linear-gradient(180deg, #c7a970, #9c7f4c); color: var(--c-abismo);
-  box-shadow: inset 0 1px 0 rgb(255 240 200 / 0.45), 0 6px 18px -8px rgb(185 154 100 / 0.6);
-  &:hover { background: linear-gradient(180deg, #dcc185, #ad8f57); color: var(--c-abismo); }
+  // Como os botões do menu do jogo: painel petróleo, borda de latão dupla e um brilho do abismo ao passar.
+  background: linear-gradient(180deg, #17343c, #0b1b21); color: var(--c-ouro-claro);
+  box-shadow: inset 0 0 0 3px rgb(8 15 19 / 0.9), inset 0 0 0 4px rgb(185 154 100 / 0.45), 0 8px 24px -12px rgb(0 0 0 / 0.9);
+  &:hover { color: var(--c-marfim); border-color: var(--c-ouro-claro);
+    box-shadow: inset 0 0 0 3px rgb(8 15 19 / 0.9), inset 0 0 0 4px rgb(226 207 154 / 0.6), 0 0 26px -6px var(--c-bio-suave); }
 }
 .botao--secundario {
   background: rgb(8 15 19 / 0.55); color: var(--c-pergaminho);

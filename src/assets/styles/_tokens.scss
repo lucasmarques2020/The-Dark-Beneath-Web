@@ -16,7 +16,8 @@
   --c-perigo-claro: #b0574d;
   --c-marfim: #e1ddd1;
   --c-cinza: #a6a39a;
-  --c-bio: #6fb3a9;
+  --c-bio: #4cc7bd; // o verde-água dos olhos e da luz do abismo no HUB do jogo (uso raro)
+  --c-bio-suave: rgb(76 199 189 / 0.35);
 
   --c-texto: var(--c-marfim);
   --c-texto-suave: #b9b6ac;
@@ -26,13 +27,14 @@
   --c-foco: var(--c-ouro-claro);
 
   --f-titulo: "Cinzel", "Times New Roman", serif;
-  --f-texto: "Source Serif 4", Georgia, serif;
+  --f-texto: "Cormorant Garamond", Garamond, Georgia, serif;
   --f-manuscrito: "IM Fell English", Georgia, serif;
 
-  --t-xs: 0.8125rem;
-  --t-sm: 0.9375rem;
-  --t-md: 1.0625rem;
-  --t-lg: 1.25rem;
+  // Cormorant tem olho pequeno: o texto corre um passo acima do habitual.
+  --t-xs: 0.875rem;
+  --t-sm: 1.0625rem;
+  --t-md: 1.21875rem;
+  --t-lg: 1.4375rem;
   --t-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
   --t-2xl: clamp(2rem, 1.2rem + 3vw, 3.2rem);
   --t-hero: clamp(2.6rem, 1rem + 6.5vw, 6rem);

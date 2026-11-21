@@ -4,13 +4,14 @@ Uso (na raiz do projeto web): npm run images   (ou python3 scripts/build/prepara
 Variáveis: TDB_GAME_ROOT (padrão ../novo-projeto-de-jogo) e TDB_REVISOES (padrão ../revisoes).
 
 Só entra o que tem licença/permissão compatível com divulgação (docs/CONTEUDO.md, "Materiais"):
-- camadas do fundo do menu (renders dos modelos próprios do jogo, sem material de terceiros);
+- capturas e clipes do código atual (TDB_CAPTURAS, padrão ../revisoes/capturas-web), gravados por
+  scripts/capture/ no workspace isolado;
+- logo, moldura do minimapa e quadro do HUB (liberados pela pessoa em 2026-11-21, WEB.1.1);
 - pergaminho (gerado por código);
 - ilustrações e silhuetas do Bestiário, MENOS o caranguejo gigante (licença do modelo provisória); as do Kraken
-  derivam de Thal'Zuur (Brian Trepanier, CC BY 4.0) e levam atribuição na página de créditos;
-- capturas reais de desenvolvimento (etapa do roteiro visual de 2026-11-06), identificadas como tal.
-NÃO entram: logo.png e moldura do minimapa (origem a confirmar), vídeos do menu (licença pendente), GLBs, texturas
-originais de modelos de terceiros, builds.
+  derivam de Thal'Zuur (Brian Trepanier, CC BY 4.0) e levam atribuição na página de créditos.
+NÃO entram: áudios de criaturas, The Wharf, o vídeo antigo de abertura (KlingAI), GLBs, texturas originais de
+modelos de terceiros, builds. Os vídeos (clipes e HUB) são copiados para public/videos/.
 Saída: public/images/** em WebP (larguras responsivas) e o manifesto public/images/manifest.json (dimensões).
 """
 import json
@@ -26,16 +27,30 @@ OUT = WEB / "public" / "images"
 
 BESTIARY = ["kraken", "trench_serpent", "abyss_herald", "drowned_wraith", "coral_colossus", "tide_widow", "titan_crab",
             "abyssal", "guardian", "deep_spawn", "hull_swallower", "fosse_leviathan", "siren"]
+# Capturas do código ATUAL (WEB.1.1: scripts/capture/capturar_site.gd no workspace isolado) → chave no site.
+CAPTURES = Path(os.environ.get("TDB_CAPTURAS", WEB.parent / "revisoes" / "capturas-web")).resolve()
 GALLERY = {
-    "vila-dia": "depois_perto_dia.png",
-    "vila-noite": "depois_perto_noite.png",
-    "tempestade": "depois_perto_tempestade.png",
-    "kraken-ameaca": "depois_ameaca_rts.png",
-    "ameaca-perto": "depois_ameaca_perto.png",
-    "mata": "depois_mata_perto.png",
-    "mar-aberto": "depois_mar_aberto.png",
-    "entardecer": "depois_rts_entardecer.png",
-    "hud-casa": "depois_hud_casa.png",
+    "vila": "fotos/vila.png",
+    "vila-hud": "fotos/vila_hud.png",
+    "vila-perto": "fotos/vila_perto.png",
+    "vila-construcoes": "fotos/vila_construcoes.png",
+    "biblioteca": "fotos/construcao_library.png",
+    "forja": "fotos/construcao_forge.png",
+    "sede": "fotos/construcao_hq.png",
+    "armazem": "fotos/construcao_warehouse.png",
+    "cais": "fotos/cais_barcos.png",
+    "nau": "fotos/nau.png",
+    "gale": "fotos/gale.png",
+    "entardecer": "fotos/entardecer.png",
+    "noite": "fotos/noite.png",
+    "tempestade": "fotos/tempestade.png",
+    "kraken-ataque": "fotos/kraken_1731.png",
+    "kraken-bracos": "fotos/kraken_1485.png",
+    "kraken-hud": "fotos/kraken_hud.png",
+    "kraken-corpo": "fotos/kraken_corpo.png",
+    "hud-pessoa": "fotos/hud_pessoa.png",
+    "hud-casa": "fotos/hud_casa.png",
+    "menu": "menu.png",
 }
 manifest = {}
 
@@ -56,50 +71,43 @@ def save(img, rel, widths, quality=82):
 
 def main():
     menu = GAME / "assets/ui/menu/fundo"
-    for name, widths in (("vila", [960, 1600]), ("gale", [480, 767])):
-        save(Image.open(menu / f"{name}.png").convert("RGBA"), f"hero/{name}", widths)
-    # Folha de quadros do tentáculo do menu: 6 × 4 quadros de 560 × 512 (menu_backdrop.gd). Vai inteira, a meia
-    # resolução (quadros de 280 × 256), para a animação em passos da abertura; e um quadro avulso para imagens fixas.
-    sheet = Image.open(menu / "tentaculo_folha.png").convert("RGBA")
-    save(sheet, "hero/tentaculo_folha", [1680], 78)
-    first = sheet.crop((0, 0, 560, 512))
-    save(first, "hero/tentaculo", [280, 560])
     save(Image.open(GAME / "assets/ui/pergaminho/pergaminho.png").convert("RGB"), "textura/pergaminho", [800, 1600], 70)
     for c in BESTIARY:
         save(Image.open(GAME / f"assets/ui/bestiario/{c}.png").convert("RGBA"), f"bestiario/{c}", [480, 900])
         save(Image.open(GAME / f"assets/ui/bestiario/{c}_silhueta.png").convert("RGBA"), f"bestiario/{c}_silhueta", [480])
-    shots = REV / "etapa3-visual/d5"
     for key, file in GALLERY.items():
-        img = Image.open(shots / file).convert("RGB")
-        save(img, f"galeria/{key}", [640, 1280, 1600])
-    # Imagem de compartilhamento (Open Graph 1200 × 630): camadas do menu + título na Cinzel do jogo.
-    og = Image.new("RGB", (1200, 630), (8, 15, 19))
-    sea = Image.new("RGB", (1200, 630), (16, 35, 44))
-    mask = Image.linear_gradient("L").resize((1200, 630))
-    og = Image.composite(sea, og, mask)
-    for i, (x, flip) in enumerate(((-60, False), (760, True))):
-        frame = sheet.crop(((i * 7 % 6) * 560, (i % 4) * 512, (i * 7 % 6) * 560 + 560, (i % 4) * 512 + 512))
-        if flip:
-            frame = frame.transpose(Image.FLIP_LEFT_RIGHT)
-        frame = frame.resize((500, 457), Image.LANCZOS)
-        og.paste(frame, (x, 230), frame)
-    vila = Image.open(menu / "vila.png").convert("RGBA")
-    vila.thumbnail((1200, 430))
-    og.paste(vila, (0, 630 - vila.height), vila)
+        path = CAPTURES / file
+        if not path.exists():
+            print("sem captura:", path)
+            continue
+        save(Image.open(path).convert("RGB"), f"galeria/{key}", [640, 1280, 1920])
+    # Capas dos clipes (o quadro do meio de cada um) e os vídeos (copiados como estão).
+    videos_out = WEB / "public" / "videos"
+    videos_out.mkdir(parents=True, exist_ok=True)
+    for capa in sorted((CAPTURES / "videos").glob("*-capa.png")):
+        name = capa.name.replace("-capa.png", "")
+        save(Image.open(capa).convert("RGB"), f"clipes/{name}", [480, 960])
+    for video in sorted((CAPTURES / "videos").glob("*.mp4")):
+        target = videos_out / video.name
+        if not target.exists() or target.stat().st_size != video.stat().st_size:
+            target.write_bytes(video.read_bytes())
+    # Marca do jogo: logo, moldura do minimapa e o quadro do HUB (liberados pela pessoa autora em 2026-11-21).
+    save(Image.open(GAME / "assets/ui/menu/logo.png").convert("RGBA"), "marca/logo", [160, 320, 640, 848], 88)
+    save(Image.open(GAME / "assets/ui/minimapa/moldura_abissal.png").convert("RGBA"), "marca/moldura", [360, 720], 86)
+    save(Image.open(GAME / "assets/ui/menu/hub/hub_tempestade_quadro.jpg").convert("RGB"), "hero/hub", [768, 1280], 80)
+    # Imagem de compartilhamento (Open Graph 1200 × 630): o HUB do jogo com o logo no centro.
+    hub = Image.open(GAME / "assets/ui/menu/hub/hub_tempestade_quadro.jpg").convert("RGB")
+    hub = hub.resize((1200, round(hub.height * 1200 / hub.width)), Image.LANCZOS)
+    top = max(0, (hub.height - 630) // 2)
+    og = hub.crop((0, top, 1200, top + 630)).convert("RGBA")
     shade = Image.new("RGBA", (1200, 630), (8, 15, 19, 0))
     d = ImageDraw.Draw(shade)
-    for y in range(260):
-        d.line([(0, y), (1200, y)], fill=(8, 15, 19, int(200 * (1 - y / 260))))
-    og = Image.alpha_composite(og.convert("RGBA"), shade)
-    draw = ImageDraw.Draw(og)
-    font = ImageFont.truetype(str(GAME / "assets/terceiros/fontes/Cinzel.ttf"), 76)
-    small = ImageFont.truetype(str(GAME / "assets/terceiros/fontes/Cinzel.ttf"), 26)
-    title = "THE DARK BENEATH"
-    w = draw.textlength(title, font=font)
-    draw.text(((1200 - w) / 2, 70), title, font=font, fill=(215, 199, 166))
-    sub = "O verdadeiro perigo está abaixo da superfície"
-    w2 = draw.textlength(sub, font=small)
-    draw.text(((1200 - w2) / 2, 168), sub, font=small, fill=(185, 154, 100))
+    for r in range(320, 0, -4):
+        d.ellipse((600 - r * 1.6, 315 - r, 600 + r * 1.6, 315 + r), fill=(8, 15, 19, int(150 * (1 - r / 320))))
+    og = Image.alpha_composite(og, shade)
+    logo = Image.open(GAME / "assets/ui/menu/logo.png").convert("RGBA")
+    logo.thumbnail((560, 480), Image.LANCZOS)
+    og.paste(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2), logo)
     OUT.mkdir(parents=True, exist_ok=True)
     og.convert("RGB").save(OUT / "og-the-dark-beneath.jpg", "JPEG", quality=84, optimize=True)
     # O manifesto vai para src/content (os componentes montam o srcset a partir dele, sem buscar nada em tempo de

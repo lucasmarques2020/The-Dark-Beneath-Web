@@ -10,8 +10,9 @@ altera.
    ou plataforma. Usar as situações `disponivel`, `implementado`, `em-desenvolvimento` e `planejado`. Não confundir a
    versão para download (`releases.json → atual`) com o código mais recente (`desenvolvimento`).
 2. **Bestiário:** nunca publicar o "Ponto fraco" nem dados de debug.
-3. **Licenças:** só materiais com licença compatível e creditados (`/creditos`). Pendentes: logo, moldura do
-   minimapa, vídeos do menu, Caranguejo gigante, áudios de criaturas, The Wharf.
+3. **Licenças:** só materiais com licença compatível e creditados (`/creditos`). Logo, moldura do minimapa e o vídeo
+   do HUB (Gemini) foram liberados pela pessoa em 2026-11-21 (WEB.1.1). Continuam fora: Caranguejo gigante, áudios de
+   criaturas, The Wharf, o vídeo antigo de abertura (KlingAI).
 4. **Segredos:** chave privada, registro de licenças, `.env` e `.tdblicense` fora do Git e de `dist/`. Nunca usar
    `VITE_*` para nada privado. URLs do Drive só em variáveis das funções.
 5. **Segurança:** não enfraquecer conferências, não aceitar URL do cliente, manter a falha segura e os algoritmos
@@ -23,6 +24,8 @@ altera.
 8. **Acessibilidade e movimento:** foco visível, navegação por teclado, textos alternativos e
    `prefers-reduced-motion`.
 9. **Desempenho:** sem bibliotecas para efeitos simples, sem GLBs nem builds do jogo em `public/`.
+10. **Capturas:** imagens e clipes do jogo só pelo roteiro `scripts/capture/` no workspace isolado
+   (`revisoes/ws-32f2`), nunca no projeto principal nem com saves reais, e só com autorização para rodar o jogo.
 
 ## Comandos
 

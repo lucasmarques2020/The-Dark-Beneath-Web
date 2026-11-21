@@ -4,6 +4,8 @@ import PageIntro from "@/components/layout/PageIntro.vue";
 import SiteImage from "@/components/ui/SiteImage.vue";
 import ImageLightbox from "@/components/ui/ImageLightbox.vue";
 import { gallery } from "@/content/gallery";
+import GameplayClips from "@/components/game/GameplayClips.vue";
+import SectionHeading from "@/components/ui/SectionHeading.vue";
 
 const open = ref<number | null>(null);
 const kinds: Record<string, string> = { captura: "Captura", ilustracao: "Ilustração", render: "Arte do menu" };
@@ -11,10 +13,15 @@ const kinds: Record<string, string> = { captura: "Captura", ilustracao: "Ilustra
 
 <template>
   <div>
-    <PageIntro eyebrow="Galeria" title="Imagens do desenvolvimento">
-      Capturas reais do jogo em desenvolvimento, ilustrações do Bestiário e a arte do menu inicial. Cada imagem diz de que
-      etapa é: o visual atual já mudou em vários pontos.
+    <PageIntro eyebrow="Galeria" title="Imagens e clipes do jogo" image="galeria/vila">
+      Capturas e clipes gravados no próprio jogo, no código mais recente (etapa 32M.4), e as ilustrações do Bestiário.
     </PageIntro>
+    <section id="clipes" class="section">
+      <div class="container">
+        <SectionHeading eyebrow="Em movimento" title="Clipes" />
+        <GameplayClips />
+      </div>
+    </section>
     <section class="section">
       <div class="container">
         <ul class="galeria">
@@ -27,7 +34,7 @@ const kinds: Record<string, string> = { captura: "Captura", ilustracao: "Ilustra
         </ul>
         <div class="espaco">
           <h2>Em breve</h2>
-          <p class="muted">Espaço reservado para capturas da versão atual, vídeos aprovados e a evolução gráfica das construções. O vídeo do menu inicial não é publicado enquanto a licença dele estiver pendente.</p>
+          <p class="muted">Espaço reservado para o trailer, novas construções e a vegetação profissional quando forem integradas.</p>
         </div>
       </div>
     </section>

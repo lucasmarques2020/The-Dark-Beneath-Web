@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://capturas_site/capturar_site.gd" id="1_cap"]
+
+[node name="CapturaSite" type="Node"]
+script = ExtResource("1_cap")

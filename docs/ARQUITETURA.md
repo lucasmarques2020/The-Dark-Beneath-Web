@@ -19,7 +19,7 @@ src/
   components/ui/            AppButton, GameIcon (máscara SVG), SiteImage (srcset do manifesto), StatusBadge,
                             SectionHeading, OrnamentRule, CompassRose, ImageLightbox (<dialog>)
   components/layout/        SiteHeader (menu móvel), SiteFooter, PageIntro
-  components/game/          HeroScene (parallax + folha de quadros), LoopTimeline, ResourceExplorer (abas),
+  components/game/          HubHero (vídeo do HUB), GameplayClips, KrakenFeature, LoopTimeline, ResourceExplorer (abas),
                             BuildingGallery (filtro), ShipCards, CreaturePlate (pergaminho), KrakenFeature,
                             PhaseContrast (calmaria × tempestade), DevlogCard
   components/access/        AccessRequest, LicenseActivation, DownloadPanel

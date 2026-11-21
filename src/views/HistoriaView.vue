@@ -16,7 +16,7 @@ const fragments = [
 
 <template>
   <div>
-    <PageIntro eyebrow="História e universo" title="Some things were never meant to be found" image="galeria/vila-noite">
+    <PageIntro eyebrow="História e universo" title="Some things were never meant to be found" image="galeria/noite">
       Um punhado de náufragos chega a um arquipélago que não está em nenhum mapa. A comunidade é pequena, valiosa e frágil —
       e o mar em volta não está vazio.
     </PageIntro>

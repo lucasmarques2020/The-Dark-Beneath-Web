@@ -4,6 +4,7 @@ import { buildings } from "@/content/game";
 import type { BuildingCategory } from "@/types/content";
 import GameIcon from "../ui/GameIcon.vue";
 import StatusBadge from "../ui/StatusBadge.vue";
+import SiteImage from "../ui/SiteImage.vue";
 
 const categories: (BuildingCategory | "Todas")[] = ["Todas", "Habitação", "Armazenamento", "Produção", "Conhecimento", "Defesa", "Infraestrutura naval"];
 const filter = ref<BuildingCategory | "Todas">("Todas");
@@ -17,7 +18,8 @@ const shown = computed(() => (filter.value === "Todas" ? buildings : buildings.f
     </div>
     <ul class="construcoes">
       <li v-for="b in shown" :key="b.id" class="construcao">
-        <div class="construcao__icone"><GameIcon :name="b.icon" size="2.6rem" /></div>
+        <div v-if="b.image" class="construcao__foto"><SiteImage :id="b.image" :alt="`Captura do jogo: ${b.name}`" sizes="(max-width: 700px) 92vw, 22vw" /></div>
+        <div class="construcao__icone"><GameIcon :name="b.icon" size="2.2rem" /></div>
         <p class="construcao__categoria">{{ b.category }}</p>
         <h3>{{ b.name }}</h3>
         <p>{{ b.role }}</p>
@@ -41,6 +43,7 @@ const shown = computed(() => (filter.value === "Todas" ? buildings : buildings.f
   :deep(.status) { margin-top: auto; align-self: flex-start; }
 }
 .construcao__icone { color: var(--c-ouro); margin-bottom: var(--e-2); }
+.construcao__foto { margin: calc(-1 * var(--e-5)) calc(-1 * var(--e-5)) var(--e-3); aspect-ratio: 16 / 9; overflow: hidden; :deep(img) { block-size: 100%; } }
 .construcao__categoria { font-family: var(--f-titulo); font-size: 0.7rem !important; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-agua-costeira); }
 .construcao__detalhe { margin-bottom: var(--e-2) !important; }
 .construcao__nota { font-style: italic; color: var(--c-ouro-claro); font-size: var(--t-xs) !important; margin-bottom: var(--e-2) !important; }

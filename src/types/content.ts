@@ -18,7 +18,7 @@ export const STATUS_HINT: Record<DevStatus, string> = {
 };
 
 export interface ImageRef {
-  /** Chave em public/images/manifest.json (ex.: "galeria/vila-dia"). */
+  /** Chave em public/images/manifest.json (ex.: "galeria/vila"). */
   key: string;
   alt: string;
 }
@@ -46,6 +46,8 @@ export interface Building {
   importance: string;
   status: DevStatus;
   note?: string;
+  /** Captura do jogo (chave do manifesto), quando houver. */
+  image?: string;
 }
 
 export interface Ship {
@@ -59,6 +61,7 @@ export interface Ship {
   use: string;
   difference: string;
   status: DevStatus;
+  image?: string;
 }
 
 export type CreatureHabitat = "Mar aberto" | "Costa" | "Terra" | "Profundezas";

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import HeroScene from "@/components/game/HeroScene.vue";
+import HubHero from "@/components/game/HubHero.vue";
+import GameplayClips from "@/components/game/GameplayClips.vue";
 import LoopTimeline from "@/components/game/LoopTimeline.vue";
 import ResourceExplorer from "@/components/game/ResourceExplorer.vue";
 import BuildingGallery from "@/components/game/BuildingGallery.vue";
@@ -26,17 +27,19 @@ const latest = (entries as DevlogEntry[]).slice(0, 3);
 <template>
   <div>
     <section class="hero" aria-labelledby="titulo-jogo">
-      <HeroScene />
+      <HubHero />
       <div class="container hero__conteudo">
+        <h1 id="titulo-jogo" class="hero__titulo">
+          <img class="hero__logo" src="/images/marca/logo-640.webp" srcset="/images/marca/logo-320.webp 320w, /images/marca/logo-640.webp 640w, /images/marca/logo-848.webp 848w" sizes="(max-width: 700px) 70vw, 26rem" width="640" height="549" alt="The Dark Beneath" fetchpriority="high" />
+        </h1>
         <p class="hero__selo">{{ pitch.stage }}</p>
-        <h1 id="titulo-jogo" class="hero__titulo">The Dark Beneath</h1>
         <p class="hero__frase">“{{ pitch.tagline }}”</p>
         <p class="hero__descricao">{{ pitch.description }}</p>
         <div class="hero__acoes">
           <AppButton to="/gameplay">Conhecer o jogo</AppButton>
           <AppButton to="/acesso" variant="secundario">Solicitar acesso antecipado</AppButton>
         </div>
-        <p class="hero__nota">Arte da abertura: camadas do menu inicial do jogo, renderizadas dos modelos do projeto. Ainda não há trailer publicado.</p>
+        <p class="hero__nota">Ao fundo, o vídeo do menu inicial do jogo. Ainda não há trailer publicado.</p>
       </div>
       <a href="#jogo" class="hero__rolar" aria-label="Descer para a apresentação">
         <span aria-hidden="true" />
@@ -58,8 +61,18 @@ const latest = (entries as DevlogEntry[]).slice(0, 3);
       </div>
     </section>
 
+    <section class="section section--movimento">
+      <div class="container">
+        <SectionHeading eyebrow="Do próprio jogo" title="O jogo em movimento">
+          Construir, coletar, aprender, nadar, navegar e enfrentar a tempestade — trechos gravados no jogo, sem montagem.
+        </SectionHeading>
+        <GameplayClips :limit="6" />
+        <div class="centro"><AppButton to="/galeria#clipes" variant="secundario">Todos os clipes e imagens</AppButton></div>
+      </div>
+    </section>
+
     <section class="section historia-teaser">
-      <div class="historia-teaser__fundo" aria-hidden="true"><SiteImage id="galeria/vila-noite" alt="" /></div>
+      <div class="historia-teaser__fundo" aria-hidden="true"><SiteImage id="galeria/noite" alt="" /></div>
       <div class="container historia-teaser__conteudo" v-reveal>
         <p class="eyebrow">Universo</p>
         <h2>“Algo foi escrito nestas ilhas antes de nós, e algo foi deixado para vigiar.”</h2>
@@ -193,8 +206,9 @@ const latest = (entries as DevlogEntry[]).slice(0, 3);
 <style scoped lang="scss">
 .hero { position: relative; min-block-size: 100svh; display: grid; align-items: center; overflow: hidden; }
 .hero__conteudo { position: relative; padding-top: var(--cabecalho); text-align: center; max-inline-size: 60rem; }
-.hero__selo { display: inline-block; font-family: var(--f-titulo); font-size: var(--t-xs); letter-spacing: 0.24em; text-transform: uppercase; color: var(--c-ouro); border: 1px solid var(--c-linha-forte); padding: 0.4em 1em; background: rgb(8 15 19 / 0.5); }
-.hero__titulo { font-size: var(--t-hero); letter-spacing: 0.08em; text-transform: uppercase; margin: var(--e-5) 0 var(--e-3); color: var(--c-pergaminho); text-shadow: 0 4px 40px rgb(0 0 0 / 0.8); }
+.hero__logo { inline-size: min(26rem, 72vw); block-size: auto; margin-inline: auto; filter: drop-shadow(0 10px 40px rgb(0 0 0 / 0.85)) drop-shadow(0 0 30px rgb(76 199 189 / 0.18)); }
+.hero__selo { display: inline-block; margin-top: var(--e-3); font-family: var(--f-titulo); font-size: var(--t-xs); letter-spacing: 0.24em; text-transform: uppercase; color: var(--c-ouro); border: 1px solid var(--c-linha-forte); padding: 0.4em 1em; background: rgb(8 15 19 / 0.5); }
+.hero__titulo { margin: 0; line-height: 0; }
 .hero__frase { font-family: var(--f-manuscrito); font-style: italic; font-size: var(--t-xl); color: var(--c-ouro-claro); }
 .hero__descricao { font-size: var(--t-lg); max-inline-size: 38rem; margin-inline: auto; color: var(--c-marfim); text-shadow: 0 2px 12px rgb(0 0 0 / 0.9); }
 .hero__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-4); margin: var(--e-6) 0 var(--e-4); }
@@ -210,6 +224,7 @@ const latest = (entries as DevlogEntry[]).slice(0, 3);
   h2 { font-family: var(--f-manuscrito); font-style: italic; letter-spacing: 0; font-size: var(--t-2xl); } }
 .objetivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--e-6); margin-top: var(--e-7); padding: var(--e-6); border: 1px solid var(--c-linha); background: rgb(16 35 44 / 0.35);
   h3 { font-size: 1.05rem; } }
+.section--movimento { background: linear-gradient(180deg, var(--c-abismo), #0b171d 40%, var(--c-abismo)); border-block: 1px solid var(--c-linha); }
 .section--escura { background: linear-gradient(180deg, var(--c-abismo), #0b171d 30%, var(--c-abismo)); }
 .section--mar { background: radial-gradient(ellipse 70% 60% at 30% 20%, rgb(36 67 74 / 0.35), transparent 70%); }
 .section--abismo { background: radial-gradient(ellipse 60% 70% at 25% 50%, rgb(16 35 44 / 0.9), var(--c-abismo) 70%); border-block: 1px solid var(--c-linha); }
