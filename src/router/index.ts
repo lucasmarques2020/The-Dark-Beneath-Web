@@ -17,7 +17,6 @@ const router = createRouter({
     { path: "/creditos", component: () => import("@/views/CreditosView.vue") },
     { path: "/privacidade", component: () => import("@/views/PrivacidadeView.vue") },
     { path: "/acesso", component: () => import("@/views/AcessoView.vue") },
-    { path: "/download", component: () => import("@/views/DownloadView.vue") },
     { path: "/:pathMatch(.*)*", component: () => import("@/views/NaoEncontradoView.vue") },
   ],
   scrollBehavior(to, _from, saved) {

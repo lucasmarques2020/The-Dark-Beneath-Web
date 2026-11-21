@@ -28,6 +28,13 @@ altera.
 10. **Capturas:** imagens e clipes do jogo só pelo roteiro `scripts/capture/` no workspace isolado
    (`revisoes/ws-32f2`), nunca no projeto principal nem com saves reais, e só com autorização para rodar o jogo.
 
+## Acesso antecipado (desde 2026-11-21)
+
+`/acesso` é só uma candidatura de brincadeira: o formulário não envia nada e termina num botão para o WhatsApp do
+desenvolvedor (`WHATSAPP_URL` em `src/content/site.ts`). O link do jogo é mandado por ele, individualmente. O portal
+de licenças saiu do site (página `/download` e código do navegador); as Functions, `shared/security` e o TDB Licenças
+continuam no repositório, sem uso, e os documentos de segurança descrevem esse portal desativado.
+
 ## Comandos
 
 `npm run dev`, `npm run build`, `npm run images`, `npm run access:*` (ver README).

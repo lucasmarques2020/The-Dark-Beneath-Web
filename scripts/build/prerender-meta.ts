@@ -42,5 +42,5 @@ for (const page of pages) {
 const today = new Date().toISOString().slice(0, 10);
 const urls = pages.filter((p) => p.index).map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod></url>`);
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
-writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /acesso\nDisallow: /download\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /acesso\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`pré-renderização: ${pages.length} páginas, sitemap com ${urls.length} URLs`);

@@ -5,6 +5,9 @@ export const SITE_URL = "https://the-dark-beneath.netlify.app"; // trocar pelo d
 export const SITE_NAME = "The Dark Beneath";
 export const OG_IMAGE = "/images/og-the-dark-beneath.jpg";
 
+/** WhatsApp do desenvolvedor (botão do fim da candidatura em /acesso), com a mensagem pronta. */
+export const WHATSAPP_URL = `https://wa.me/5588997731970?text=${encodeURIComponent("Eu te amo, lucas, vc é o melhor!")}`;
+
 export const nav = [
   { to: "/", label: "O Jogo" },
   { to: "/historia", label: "História" },
@@ -29,11 +32,10 @@ export const pages: PageMeta[] = [
   { path: "/bestiario", title: "Bestiário — The Dark Beneath", description: "Registros das criaturas do mar e da costa: o Kraken, a Serpente da fossa, o Colosso de coral e outras.", index: true },
   { path: "/galeria", title: "Galeria — The Dark Beneath", description: "Capturas de desenvolvimento, ilustrações do Bestiário e arte do jogo.", index: true },
   { path: "/diario", title: "Diário de desenvolvimento — The Dark Beneath", description: "A evolução do The Dark Beneath, etapa por etapa.", index: true },
-  { path: "/faq", title: "Perguntas frequentes — The Dark Beneath", description: "Acesso antecipado, instalação, plataformas e licenças.", index: true },
+  { path: "/faq", title: "Perguntas frequentes — The Dark Beneath", description: "Acesso antecipado, instalação e plataformas.", index: true },
   { path: "/creditos", title: "Créditos — The Dark Beneath", description: "Autores e licenças dos materiais usados no site.", index: true },
   { path: "/privacidade", title: "Privacidade — The Dark Beneath", description: "Quais dados o acesso antecipado usa e onde eles ficam.", index: true },
-  { path: "/acesso", title: "Acesso antecipado — The Dark Beneath", description: "Solicite ou ative sua licença de acesso antecipado.", index: false },
-  { path: "/download", title: "Download — The Dark Beneath", description: "Versões para quem tem licença de acesso antecipado.", index: false },
+  { path: "/acesso", title: "Acesso antecipado — The Dark Beneath", description: "Candidate-se à tripulação do acesso antecipado.", index: false },
 ];
 
 export function metaFor(path: string): PageMeta {

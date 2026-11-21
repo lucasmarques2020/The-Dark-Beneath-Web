@@ -22,7 +22,6 @@ import releases from "@/content/releases.json";
         </ul>
         <ul>
           <li><RouterLink to="/acesso">Acesso antecipado</RouterLink></li>
-          <li><RouterLink to="/download">Download</RouterLink></li>
           <li><RouterLink to="/faq">Perguntas frequentes</RouterLink></li>
           <li><RouterLink to="/creditos">Créditos</RouterLink></li>
           <li><RouterLink to="/privacidade">Privacidade</RouterLink></li>

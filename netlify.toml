@@ -36,17 +36,10 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Strict-Transport-Security = "max-age=31536000"
 
-# Páginas privadas: sem cache e fora dos buscadores (noindex NÃO é segurança: a proteção está nas Functions).
+# Candidatura (acesso antecipado): fora dos buscadores.
 [[headers]]
   for = "/acesso*"
   [headers.values]
-    Cache-Control = "no-store"
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/download*"
-  [headers.values]
-    Cache-Control = "no-store"
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]

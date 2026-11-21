@@ -1,60 +1,110 @@
 <script setup lang="ts">
-import { RouterLink } from "vue-router";
+// Pedido de acesso "solene": um formulário que não envia nada a lugar nenhum. No fim, um botão abre o WhatsApp do
+// desenvolvedor com uma mensagem pronta. O link do jogo é mandado depois, individualmente, por ele.
+import { computed, nextTick, ref } from "vue";
 import PageIntro from "@/components/layout/PageIntro.vue";
-import AccessRequest from "@/components/access/AccessRequest.vue";
-import LicenseActivation from "@/components/access/LicenseActivation.vue";
 import AppButton from "@/components/ui/AppButton.vue";
-import { useAccess } from "@/composables/useAccess";
+import { WHATSAPP_URL } from "@/content/site";
 
-const { state, hasValidLicense, forget } = useAccess();
-async function forgetBrowser() {
-  if (window.confirm("Apagar a chave e a licença deste navegador? Para voltar a ter acesso será preciso uma nova solicitação.")) await forget();
+const MIN_MOTIVO = 40;
+const nome = ref("");
+const motivo = ref("");
+const kraken = ref("");
+const funcao = ref("");
+const bugs = ref(false);
+const devorado = ref(false);
+const enviado = ref(false);
+const final = ref<HTMLElement | null>(null);
+const faltam = computed(() => Math.max(0, MIN_MOTIVO - motivo.value.trim().length));
+
+const SOBREVIVENCIA = ["Menos de um minuto", "O suficiente para gritar", "Até o barco afundar", "Eu sou o Kraken"];
+const FUNCOES = ["Lenhador incansável", "Pescador de desculpas", "Construtor de muralhas tortas", "Quem só observa e dá palpite"];
+
+async function enviar() {
+  if (faltam.value > 0) return;
+  enviado.value = true;
+  await nextTick();
+  final.value?.focus();
 }
 </script>
 
 <template>
   <div>
-    <PageIntro eyebrow="Acesso antecipado privado" title="Entre a bordo" image="galeria/menu">
-      O jogo está em desenvolvimento e é testado por um grupo de amigos convidados. É gratuito. Não há cadastro com senha:
-      cada navegador gera uma solicitação, o desenvolvedor aprova à mão e envia uma licença individual.
+    <PageIntro eyebrow="Acesso antecipado privado" title="Candidatura à tripulação" image="galeria/menu">
+      O jogo está em desenvolvimento e é testado por um grupo de amigos convidados. É gratuito. Antes de embarcar,
+      convença o capitão de que você merece um lugar no barco.
     </PageIntro>
     <section class="section">
-      <div class="container">
-        <ol class="passos">
-          <li><strong>Solicite.</strong> Gere o seu código aqui com um clique e envie ao desenvolvedor numa conversa particular, junto com o e-mail do seu Google Drive.</li>
-          <li><strong>Aguarde.</strong> Se aprovado, ele libera o arquivo para o seu e-mail no Google Drive e devolve um código de licença.</li>
-          <li><strong>Ative.</strong> Cole a licença neste mesmo navegador.</li>
-          <li><strong>Baixe.</strong> Na página de download, com a licença válida.</li>
-        </ol>
-        <p v-if="!state.ready" class="muted">Preparando…</p>
-        <p v-else-if="!state.supported" class="alerta">Este navegador não oferece o que o portal precisa (Web Crypto e IndexedDB num endereço seguro, HTTPS). Tente um navegador atualizado.</p>
-        <template v-else>
-          <p v-if="hasValidLicense" class="sucesso">Este navegador já tem uma licença válida. <RouterLink to="/download">Ir para o download</RouterLink>.</p>
-          <div class="paineis">
-            <AccessRequest />
-            <LicenseActivation />
+      <div class="container estreito">
+        <form v-if="!enviado" class="painel formulario" @submit.prevent="enviar">
+          <h2>Ficha de embarque</h2>
+
+          <label class="rotulo" for="nome">Nome ou apelido</label>
+          <input id="nome" v-model="nome" class="campo" autocomplete="nickname" required maxlength="60" />
+
+          <label class="rotulo" for="motivo">Por que você merece jogar The Dark Beneath?</label>
+          <textarea id="motivo" v-model="motivo" class="campo" rows="5" required maxlength="1500" aria-describedby="motivo-dica" />
+          <p id="motivo-dica" class="muted dica">
+            {{ faltam > 0 ? `Capriche: faltam ${faltam} caracteres para o capitão sequer ler.` : "O capitão está quase convencido." }}
+          </p>
+
+          <label class="rotulo" for="kraken">Quanto tempo você sobrevive a um Kraken?</label>
+          <select id="kraken" v-model="kraken" class="campo" required>
+            <option value="" disabled>Escolha com honestidade</option>
+            <option v-for="opcao in SOBREVIVENCIA" :key="opcao">{{ opcao }}</option>
+          </select>
+
+          <fieldset class="grupo">
+            <legend class="rotulo">Qual seria a sua função na vila?</legend>
+            <label v-for="opcao in FUNCOES" :key="opcao" class="opcao">
+              <input v-model="funcao" type="radio" name="funcao" :value="opcao" required />
+              {{ opcao }}
+            </label>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend class="rotulo">Juramentos</legend>
+            <label class="opcao">
+              <input v-model="bugs" type="checkbox" required />
+              Juro solenemente reportar os bugs (e não só reclamar deles).
+            </label>
+            <label class="opcao">
+              <input v-model="devorado" type="checkbox" required />
+              Aceito ser devorado em nome da ciência.
+            </label>
+          </fieldset>
+
+          <div class="acoes">
+            <AppButton type="submit">Enviar candidatura</AppButton>
           </div>
-          <div v-if="state.identity" class="esquecer">
-            <AppButton variant="discreto" @click="forgetBrowser">Esquecer este navegador</AppButton>
+        </form>
+
+        <div v-else ref="final" class="painel final" tabindex="-1" aria-live="polite">
+          <p class="eyebrow">Candidatura recebida pelo abismo</p>
+          <h2>Muito bem{{ nome.trim() ? `, ${nome.trim()}` : "" }}.</h2>
+          <p class="frase">“Se teve paciência para preencher isso e chegar até aqui, vai ter paciência para jogar.”</p>
+          <p>Agora fale direto com o capitão:</p>
+          <div class="acoes">
+            <AppButton :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</AppButton>
           </div>
-        </template>
-        <aside class="aviso muted">
-          <p><strong>Licença por navegador.</strong> A licença é presa a uma chave criada neste navegador e perfil. Trocar de navegador, de perfil, de computador ou apagar os dados do site exige uma nova solicitação. Cada dispositivo pode ter a sua licença; quem decide quantas é o desenvolvedor.</p>
-          <p>Nada disso identifica você ou o seu computador: não há rastreamento nem coleta de dados de hardware. Veja a <RouterLink to="/privacidade">privacidade</RouterLink>.</p>
-        </aside>
+          <p class="muted dica">Nada do que você escreveu foi enviado para lugar nenhum. O capitão nunca vai ler. Talvez seja melhor assim.</p>
+        </div>
       </div>
     </section>
   </div>
 </template>
 
 <style scoped lang="scss">
-@use "@/components/access/painel.scss";
-.passos { list-style: none; counter-reset: passo; padding: 0; display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-bottom: var(--e-7);
-  li { counter-increment: passo; padding: var(--e-4); border-top: 1px solid var(--c-ouro); font-size: var(--t-sm); color: var(--c-texto-suave);
-    &::before { content: counter(passo, upper-roman); display: block; font-family: var(--f-titulo); color: var(--c-ouro); font-size: 1.4rem; margin-bottom: var(--e-2); }
-    strong { color: var(--c-pergaminho); } }
+@use "@/assets/styles/painel";
+.estreito { max-inline-size: 44rem; }
+.formulario h2 { margin-bottom: var(--e-2); }
+.grupo { border: 0; padding: 0; margin: var(--e-5) 0 0; }
+.opcao { display: flex; align-items: flex-start; gap: var(--e-3); margin: var(--e-2) 0; cursor: pointer;
+  input { margin-top: 0.35em; accent-color: var(--c-ouro); inline-size: 1.05rem; block-size: 1.05rem; flex: none; }
 }
-.paineis { display: grid; gap: var(--e-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); align-items: start; }
-.esquecer { margin-top: var(--e-4); }
-.aviso { margin-top: var(--e-7); padding: var(--e-5); border: 1px solid var(--c-linha); font-size: var(--t-sm); max-inline-size: var(--largura-texto); p:last-child { margin: 0; } }
+textarea.campo { resize: vertical; }
+.final { text-align: center; outline: none;
+  .acoes { justify-content: center; }
+}
+.frase { font-family: var(--f-titulo); font-size: var(--t-lg); color: var(--c-pergaminho); line-height: 1.4; margin: var(--e-5) auto; max-inline-size: 32rem; }
 </style>

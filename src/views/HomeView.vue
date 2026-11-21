@@ -189,7 +189,7 @@ const latest = (entries as DevlogEntry[]).slice(0, 3);
       <div class="container convite" v-reveal>
         <p class="eyebrow">Acesso antecipado privado</p>
         <h2>Uma travessia para poucos, por enquanto</h2>
-        <p class="lead">O jogo está em desenvolvimento e é testado por um grupo de amigos convidados. Gratuito, sem compra, sem cadastro público: você gera uma solicitação, o desenvolvedor aprova e envia uma licença.</p>
+        <p class="lead">O jogo está em desenvolvimento e é testado por um grupo de amigos convidados. Gratuito, sem compra, sem cadastro público: preencha a candidatura à tripulação e fale com o desenvolvedor, que manda o link para quem embarca.</p>
         <div class="hero__acoes">
           <AppButton to="/acesso">Solicitar acesso</AppButton>
           <AppButton to="/faq" variant="secundario">Como funciona</AppButton>
