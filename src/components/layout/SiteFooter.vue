@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import CompassRose from "../ui/CompassRose.vue";
 import releases from "@/content/releases.json";
 </script>
 
@@ -8,8 +7,9 @@ import releases from "@/content/releases.json";
   <footer class="rodape">
     <div class="container rodape__grade">
       <div>
-        <CompassRose class="rodape__rosa" />
-        <p class="rodape__nome">The Dark Beneath</p>
+        <RouterLink to="/" class="rodape__logo" aria-label="The Dark Beneath — página inicial">
+          <img src="/images/marca/logo-320.webp" srcset="/images/marca/logo-160.webp 160w, /images/marca/logo-320.webp 320w" sizes="144px" width="320" height="275" alt="" loading="lazy" />
+        </RouterLink>
         <p class="muted">Projeto independente em desenvolvimento. Acesso antecipado privado, gratuito e por convite.</p>
       </div>
       <nav aria-label="Rodapé">
@@ -43,8 +43,9 @@ import releases from "@/content/releases.json";
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); }
   a { color: var(--c-texto-suave); text-decoration: none; font-size: var(--t-sm); &:hover { color: var(--c-pergaminho); } }
 }
-.rodape__rosa { inline-size: 3.5rem; margin-bottom: var(--e-3); opacity: 0.8; }
-.rodape__nome { font-family: var(--f-titulo); letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-pergaminho); margin-bottom: var(--e-2); }
+.rodape__logo { display: inline-block; margin-bottom: var(--e-3);
+  img { inline-size: 9rem; block-size: auto; filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.6)); }
+}
 .rodape__nota { margin-top: var(--e-6); font-size: var(--t-xs); }
 @media (max-width: 720px) { .rodape__grade { grid-template-columns: 1fr; } }
 </style>

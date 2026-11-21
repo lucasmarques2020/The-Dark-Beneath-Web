@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Ícone do jogo (SVG branco sobre transparente) colorido pelo CSS: a cor vem de "currentColor" (máscara).
+// A URL vai entre aspas: os SVGs pequenos viram data URI (assetsInlineLimit) e quebrariam o url() sem aspas.
 import { computed } from "vue";
 
 const props = withDefaults(defineProps<{ name: string; size?: string; label?: string }>(), { size: "1.5rem", label: "" });
@@ -13,7 +14,7 @@ const url = computed(() => icons[`../../assets/icons/${props.name}.svg`] ?? "");
     :role="label ? 'img' : undefined"
     :aria-label="label || undefined"
     :aria-hidden="label ? undefined : 'true'"
-    :style="{ '--icon': `url(${url})`, '--size': size }"
+    :style="{ '--icon': `url(${JSON.stringify(url)})`, '--size': size }"
   />
 </template>
 

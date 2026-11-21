@@ -1,11 +1,13 @@
 // Criaturas do Bestiário do jogo (scripts/bestiary.gd). Os textos de comportamento e origem são os do próprio jogo;
 // o terceiro registro ("Ponto fraco") NUNCA é publicado. Nível de ameaça não é definido no jogo: não aparece.
-// Ilustrações: assets/ui/bestiario (geradas dos modelos do jogo). O caranguejo gigante não tem imagem publicada
-// (o modelo tem licença provisória). As do Kraken derivam de Thal'Zuur (Brian Trepanier, CC BY 4.0).
+// Ilustrações: assets/ui/bestiario (geradas dos modelos do jogo). As do Kraken derivam de Thal'Zuur
+// (Brian Trepanier, CC BY 4.0); as do caranguejo gigante, do "Realistic Crab 3D Model" (Pigcraft, CC BY 4.0).
 
 import type { Creature } from "@/types/content";
 
 const KRAKEN_CREDIT = "Ilustração derivada de “Thal'Zuur – monster octopus”, de Brian Trepanier (CC BY 4.0).";
+
+const CRAB_CREDIT = "Ilustração derivada de “Realistic Crab 3D Model”, de Pigcraft (CC BY 4.0).";
 
 export const creatures: Creature[] = [
   {
@@ -59,7 +61,7 @@ export const creatures: Creature[] = [
     lore: "Dizem que o canto não tem palavras, mas cada um ouve o próprio nome.",
   },
   {
-    id: "giant_crab", name: "Caranguejo gigante", habitat: "Costa", when: "A qualquer hora, atrás de comida", knowledge: "revelada",
+    id: "giant_crab", name: "Caranguejo gigante", habitat: "Costa", when: "A qualquer hora, atrás de comida", knowledge: "revelada", image: "giant_crab", credit: CRAB_CREDIT,
     behavior: "Sai da água a qualquer hora, atrás de comida. Ataca quem anda sozinho na praia.",
     lore: "Não é cria do abismo. É um bicho das rochas que cresceu demais com o que as tempestades trazem do fundo.",
   },

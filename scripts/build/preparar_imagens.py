@@ -8,8 +8,9 @@ Só entra o que tem licença/permissão compatível com divulgação (docs/CONTE
   scripts/capture/ no workspace isolado;
 - logo, moldura do minimapa e quadro do HUB (liberados pela pessoa em 2026-11-21, WEB.1.1);
 - pergaminho (gerado por código);
-- ilustrações e silhuetas do Bestiário, MENOS o caranguejo gigante (licença do modelo provisória); as do Kraken
-  derivam de Thal'Zuur (Brian Trepanier, CC BY 4.0) e levam atribuição na página de créditos.
+- ilustrações e silhuetas do Bestiário; as do Kraken derivam de Thal'Zuur (Brian Trepanier, CC BY 4.0) e as do
+  caranguejo gigante de "Realistic Crab 3D Model" (Pigcraft, CC BY 4.0; liberada pela pessoa em 2026-11-21, WEB.1.2),
+  ambas com atribuição na página de créditos.
 NÃO entram: áudios de criaturas, The Wharf, o vídeo antigo de abertura (KlingAI), GLBs, texturas originais de
 modelos de terceiros, builds. Os vídeos (clipes e HUB) são copiados para public/videos/.
 Saída: public/images/** em WebP (larguras responsivas) e o manifesto public/images/manifest.json (dimensões).
@@ -25,7 +26,7 @@ GAME = Path(os.environ.get("TDB_GAME_ROOT", WEB.parent / "novo-projeto-de-jogo")
 REV = Path(os.environ.get("TDB_REVISOES", WEB.parent / "revisoes")).resolve()
 OUT = WEB / "public" / "images"
 
-BESTIARY = ["kraken", "trench_serpent", "abyss_herald", "drowned_wraith", "coral_colossus", "tide_widow", "titan_crab",
+BESTIARY = ["kraken", "trench_serpent", "abyss_herald", "drowned_wraith", "coral_colossus", "tide_widow", "titan_crab", "giant_crab",
             "abyssal", "guardian", "deep_spawn", "hull_swallower", "fosse_leviathan", "siren"]
 # Capturas do código ATUAL (WEB.1.1: scripts/capture/capturar_site.gd no workspace isolado) → chave no site.
 CAPTURES = Path(os.environ.get("TDB_CAPTURAS", WEB.parent / "revisoes" / "capturas-web")).resolve()
@@ -69,6 +70,24 @@ def save(img, rel, widths, quality=82):
     manifest[rel] = sorted({v["w"]: v for v in variants}.values(), key=lambda v: v["w"])
 
 
+def favicons(logo):
+    """Favicons a partir do logo (quadrado, fundo transparente; o ícone da Apple leva o fundo escuro do site)."""
+    logo = logo.crop(logo.getbbox())
+    side = max(logo.size)
+    square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    square.paste(logo, ((side - logo.width) // 2, (side - logo.height) // 2), logo)
+    public = WEB / "public"
+    square.resize((48, 48), Image.LANCZOS).save(public / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    for size in (32, 192):
+        square.resize((size, size), Image.LANCZOS).save(public / f"favicon-{size}.png", optimize=True)
+    apple = Image.new("RGBA", (180, 180), (8, 15, 19, 255))
+    inner = square.resize((164, 164), Image.LANCZOS)
+    apple.alpha_composite(inner, (8, 8))
+    apple.convert("RGB").save(public / "apple-touch-icon.png", optimize=True)
+    old = public / "favicon.svg"
+    if old.exists():
+        old.unlink()
+
 def main():
     menu = GAME / "assets/ui/menu/fundo"
     save(Image.open(GAME / "assets/ui/pergaminho/pergaminho.png").convert("RGB"), "textura/pergaminho", [800, 1600], 70)
@@ -93,6 +112,7 @@ def main():
             target.write_bytes(video.read_bytes())
     # Marca do jogo: logo, moldura do minimapa e o quadro do HUB (liberados pela pessoa autora em 2026-11-21).
     save(Image.open(GAME / "assets/ui/menu/logo.png").convert("RGBA"), "marca/logo", [160, 320, 640, 848], 88)
+    favicons(Image.open(GAME / "assets/ui/menu/logo.png").convert("RGBA"))
     save(Image.open(GAME / "assets/ui/minimapa/moldura_abissal.png").convert("RGBA"), "marca/moldura", [360, 720], 86)
     save(Image.open(GAME / "assets/ui/menu/hub/hub_tempestade_quadro.jpg").convert("RGB"), "hero/hub", [768, 1280], 80)
     # Imagem de compartilhamento (Open Graph 1200 × 630): o HUB do jogo com o logo no centro.

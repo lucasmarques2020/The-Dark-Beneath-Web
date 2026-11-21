@@ -65,11 +65,12 @@ O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`:
 - fontes OFL (Cinzel, Cormorant Garamond, IM Fell English, servidas pelo site);
 - **capturas e clipes do código atual** (etapa 32M.4), gravados no workspace isolado com `scripts/capture/`
   (WEB.1.1);
-- logo, moldura do minimapa e o vídeo/quadro do HUB (liberados pela pessoa em 2026-11-21).
+- logo, moldura do minimapa e o vídeo/quadro do HUB (liberados pela pessoa em 2026-11-21);
+- ilustração e silhueta do Caranguejo gigante (Pigcraft, CC BY 4.0, gerado por IA/Tripo; liberadas em 2026-11-21,
+  WEB.1.2, com crédito).
 
 **Não usados:**
 - o vídeo antigo de abertura (KlingAI, marca visível);
-- ilustração e silhueta do Caranguejo gigante (modelo Tripo/Pigcraft, licença provisória);
 - GLBs, texturas de terceiros e builds.
 
 **Pendente de você:** autorizar a publicação das capturas de tela e do material do diário.

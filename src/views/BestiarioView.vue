@@ -26,7 +26,7 @@ const list = computed(() => creatures.filter((c) => c.id !== "kraken" && (filter
         <div class="pranchas">
           <CreaturePlate v-for="c in list" :key="c.id" :creature="c" />
         </div>
-        <p class="muted nota">Ilustrações a tinta geradas dos modelos do próprio jogo. O Caranguejo gigante aparece sem ilustração enquanto a licença do modelo dele não é confirmada.</p>
+        <p class="muted nota">Ilustrações a tinta geradas dos modelos do próprio jogo.</p>
       </div>
     </section>
   </div>

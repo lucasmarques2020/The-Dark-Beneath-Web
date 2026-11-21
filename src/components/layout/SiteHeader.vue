@@ -16,8 +16,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
   <header :class="['cabecalho', { 'cabecalho--rolado': scrolled || open }]">
     <div class="container cabecalho__barra">
       <RouterLink to="/" class="logo" aria-label="The Dark Beneath — página inicial">
-        <img class="logo__marca" src="/images/marca/logo-160.webp" srcset="/images/marca/logo-160.webp 160w, /images/marca/logo-320.webp 320w" sizes="56px" width="160" height="137" alt="" />
-        <span class="logo__texto">The Dark Beneath</span>
+        <img class="logo__marca" src="/images/marca/logo-160.webp" srcset="/images/marca/logo-160.webp 160w, /images/marca/logo-320.webp 320w" sizes="64px" width="160" height="137" alt="" />
       </RouterLink>
       <button class="cabecalho__menu" type="button" :aria-expanded="open" aria-controls="navegacao" @click="open = !open">
         <span class="sr-only">{{ open ? "Fechar menu" : "Abrir menu" }}</span>
@@ -38,8 +37,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
 .cabecalho--rolado { background: rgb(8 15 19 / 0.92); backdrop-filter: blur(8px); border-bottom-color: var(--c-linha); }
 .cabecalho__barra { display: flex; align-items: center; gap: var(--e-5); block-size: var(--cabecalho); }
 .logo { display: flex; align-items: center; gap: var(--e-3); text-decoration: none; color: var(--c-pergaminho); }
-.logo__marca { inline-size: 3.5rem; block-size: auto; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6)); }
-.logo__texto { font-family: var(--f-titulo); font-size: 1.05rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.logo__marca { inline-size: 4rem; block-size: auto; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6)); }
 .nav { margin-inline-start: auto; display: flex; align-items: center; gap: var(--e-5);
   ul { display: flex; gap: var(--e-4); list-style: none; margin: 0; padding: 0; }
 }

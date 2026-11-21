@@ -144,6 +144,25 @@
    "h": 360
   }
  ],
+ "bestiario/giant_crab": [
+  {
+   "src": "/images/bestiario/giant_crab-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "/images/bestiario/giant_crab-900.webp",
+   "w": 900,
+   "h": 675
+  }
+ ],
+ "bestiario/giant_crab_silhueta": [
+  {
+   "src": "/images/bestiario/giant_crab_silhueta-480.webp",
+   "w": 480,
+   "h": 360
+  }
+ ],
  "bestiario/abyssal": [
   {
    "src": "/images/bestiario/abyssal-480.webp",
