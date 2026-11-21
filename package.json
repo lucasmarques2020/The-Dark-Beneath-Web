@@ -20,7 +20,9 @@
     "access:inspect": "node scripts/admin/access.ts inspect",
     "access:revoke": "node scripts/admin/access.ts revoke",
     "access:export-revocations": "node scripts/admin/access.ts export-revocations",
-    "access:public-keys": "node scripts/admin/access.ts public-keys"
+    "access:public-keys": "node scripts/admin/access.ts public-keys",
+    "access:app": "node scripts/admin/app/servidor.ts",
+    "access:appimage": "bash scripts/admin/empacotar_appimage.sh"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.0",

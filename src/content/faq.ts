@@ -4,7 +4,7 @@ export const faq: FaqItem[] = [
   { q: "O que é The Dark Beneath?", a: "Um jogo de estratégia em tempo real de sobrevivência, exploração marítima e horror das profundezas. Você lidera náufragos num arquipélago perigoso: coleta, constrói, aprende, navega e sobrevive ao que sai do mar." },
   { q: "O jogo está finalizado?", a: "Não. É um projeto independente em desenvolvimento. As versões disponíveis são de teste, para um grupo privado de amigos convidados." },
   { q: "Preciso pagar?", a: "Não. O acesso antecipado é gratuito e só por convite. Não há compra nem monetização." },
-  { q: "Como solicito acesso?", a: "Na página Acesso antecipado, informe um nome ou apelido e o e-mail que você usa no Google Drive. O site gera um código de solicitação; envie esse código ao desenvolvedor. Se aprovado, você recebe uma licença para ativar no mesmo navegador." },
+  { q: "Como solicito acesso?", a: "Na página Acesso antecipado, clique em “Gerar meu código”. Envie o código ao desenvolvedor numa conversa particular, junto com o e-mail que você usa no Google Drive. Se aprovado, você recebe de volta um código de licença para ativar no mesmo navegador." },
   { q: "Como instalo no Linux?", a: "A versão atual é um AppImage para Linux x86_64. Baixe pelo Google Drive (depois da autorização), confira o SHA-256 mostrado na página de download, dê permissão de execução (chmod +x arquivo.AppImage) e execute." },
   { q: "Como executo o AppImage?", a: "No terminal, na pasta do arquivo: chmod +x TheDarkBeneath-*.AppImage e depois ./TheDarkBeneath-*.AppImage. Em alguns sistemas é preciso instalar o suporte a FUSE." },
   { q: "Posso jogar no Windows?", a: "Ainda não há versão para Windows disponível. Ela aparecerá na página de download quando for publicada." },

@@ -1,7 +1,38 @@
 # Administração das licenças
 
-Tudo roda **só no seu computador**, na raiz do projeto web (Node 22.18 ou mais novo roda os scripts TypeScript
-direto).
+Tudo roda **só no seu computador**. Há dois jeitos, com a mesma lógica (`scripts/admin/core.ts`):
+
+- **TDB Licenças (AppImage, recomendado):** abre uma página no seu navegador para criar a chave, colar o código que
+  a pessoa mandou, gerar a licença, copiar, listar e revogar.
+- **Linha de comando:** `npm run access:*`, na raiz do projeto web (Node 22.18 ou mais novo).
+
+## O fluxo
+
+1. A pessoa abre a página **Acesso antecipado** e clica em **Gerar meu código**. O código (`TDB-REQ-…`) não leva
+   nome nem e-mail.
+2. Ela manda o código para você numa conversa particular (ex.: WhatsApp), junto com o e-mail do Google Drive.
+3. Você cola o código no TDB Licenças. Ele confere a assinatura na hora. Anote quem é (fica só no seu registro),
+   escolha a validade, digite a senha e clique em **Gerar licença**.
+4. Copie o código `TDB-LIC-…` e devolva pela mesma conversa. Compartilhe o arquivo do jogo no Drive com o e-mail.
+5. A pessoa cola a licença no mesmo navegador e baixa.
+
+## TDB Licenças (AppImage)
+
+**Gerar o AppImage** (não contém chave, senha nem registro):
+
+```bash
+npm run access:appimage
+```
+
+- Sai em `../builds/admin-licencas/TDB-Licencas-x86_64.AppImage`, com o `.sha256` ao lado.
+- Leva o Node do sistema, o código administrativo, a biblioteca jose, o logo e as fontes.
+
+**Usar:** dê permissão de execução e abra com dois cliques, ou rode `./TDB-Licencas-x86_64.AppImage`.
+
+- Ele abre o navegador num endereço local (`127.0.0.1`), com um token novo a cada abertura.
+- Nada sai do computador. Ele se fecha sozinho depois de 30 minutos sem uso, ou pelo botão **Encerrar**.
+- Com argumentos, vira a linha de comando: `./TDB-Licencas-x86_64.AppImage list`, `… grant --request "TDB-REQ-…"`.
+- Sem o AppImage, a mesma interface abre com `npm run access:app`.
 
 ## Onde ficam as credenciais
 
@@ -13,7 +44,7 @@ Fica **fora** do repositório: o script se recusa a usar uma pasta dentro do pro
 | `issuer-<kid>.key.pem` | Chave privada administrativa, PKCS#8 **cifrada com a sua senha** |
 | `issuer-<kid>.pub.json` | Chave pública (JWK) |
 | `active-kid` | Chave usada para emitir |
-| `registro.json` | Licenças emitidas (nome, e-mail, validade, situação). Dados pessoais |
+| `registro.json` | Licenças emitidas, com a sua anotação de quem pediu e o e-mail do Drive. Dados pessoais |
 | `licencas/<jti>.tdblicense` | Cópia de cada licença emitida |
 
 ## 1. Criar a chave administrativa (uma vez)
@@ -44,7 +75,7 @@ npm run access:public-keys -- --write-site
 ## 3. Emitir uma licença
 
 ```bash
-npm run access:grant -- --request "TDB-REQ-…" --expires-in 90d
+npm run access:grant -- --request "TDB-REQ-…" --expires-in 90d --name "Fulano" --email fulano@gmail.com
 npm run access:grant -- --request-file solicitacao.txt --expires-in 30d --perms download:linux-x64
 npm run access:grant -- --request "TDB-REQ-…" --expires-at 2027-03-31
 ```
@@ -54,8 +85,8 @@ npm run access:grant -- --request "TDB-REQ-…" --expires-at 2027-03-31
 2. confere a assinatura da solicitação com a chave pública embutida nela (prova de que quem pediu tem a chave);
 3. valida os campos;
 4. recalcula o thumbprint;
-5. mostra nome, e-mail, data e thumbprint, e avisa se já houver licença para a mesma chave;
-6. pede a sua **confirmação** e a senha da chave;
+5. mostra a data e o thumbprint, e avisa se já houver licença para a mesma chave;
+6. pede a anotação (nome) e o e-mail do Drive, que ficam só no registro, a sua **confirmação** e a senha da chave;
 7. assina e grava no registro;
 8. imprime o código `TDB-LIC-…` e salva o `.tdblicense`.
 
@@ -64,7 +95,7 @@ npm run access:grant -- --request "TDB-REQ-…" --expires-at 2027-03-31
 **Permissões:** `download:linux-x64` (padrão), `download:windows-x64`, `download:macos`, separadas por vírgula.
 
 **Depois de emitir** (veja também `DISTRIBUICAO_GOOGLE_DRIVE.md`):
-1. compartilhe o arquivo do jogo no Drive com o e-mail aprovado (modo Restrito);
+1. compartilhe o arquivo do jogo no Drive com o e-mail que a pessoa informou (modo Restrito);
 2. envie o código ou o arquivo `.tdblicense` à pessoa.
 
 ## 4. Consultar

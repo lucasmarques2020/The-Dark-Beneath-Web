@@ -24,6 +24,8 @@ npm run access:list
 npm run access:inspect -- --id <jti>
 npm run access:revoke -- --id <jti>
 npm run access:export-revocations
+npm run access:app                                          # mesma administração numa página local
+npm run access:appimage                                     # AppImage "TDB Licenças" em ../builds/admin-licencas
 ```
 
 ## Documentação

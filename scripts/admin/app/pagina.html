@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>TDB Licenças</title>
+  <link rel="stylesheet" href="/app.css" />
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <img src="/logo.webp" alt="The Dark Beneath" width="160" height="137" />
+    <div>
+      <h1>Licenças do acesso antecipado</h1>
+      <p id="estado" class="suave">Carregando…</p>
+    </div>
+    <button id="sair" class="discreto" type="button">Encerrar</button>
+  </header>
+
+  <main>
+    <p id="aviso-geral" class="erro" role="alert" hidden></p>
+
+    <!-- Sem chave: criar -->
+    <section id="sec-chave" class="painel" hidden>
+      <h2>Criar a chave administrativa</h2>
+      <p>É feito uma vez só. A chave assina as licenças; fica cifrada com a sua senha nesta pasta:</p>
+      <p><code id="pasta"></code></p>
+      <form id="form-chave">
+        <label for="senha-nova">Senha nova (mínimo <span class="min-senha">12</span> caracteres)</label>
+        <input id="senha-nova" type="password" autocomplete="new-password" required />
+        <label for="senha-repetir">Repita a senha</label>
+        <input id="senha-repetir" type="password" autocomplete="new-password" required />
+        <p class="suave">Sem a senha não há como emitir licenças. Guarde-a num cofre de senhas e faça backup da pasta.</p>
+        <button type="submit">Criar chave</button>
+      </form>
+    </section>
+
+    <!-- Emitir -->
+    <section id="sec-emitir" class="painel" hidden>
+      <h2>Gerar licença</h2>
+      <form id="form-emitir">
+        <label for="codigo">Código que a pessoa enviou (TDB-REQ-…)</label>
+        <textarea id="codigo" rows="4" spellcheck="false" autocomplete="off" required></textarea>
+        <p id="conferencia" class="suave" aria-live="polite"></p>
+
+        <div class="grade">
+          <div>
+            <label for="nome">Anotação: quem pediu</label>
+            <input id="nome" maxlength="60" autocomplete="off" />
+          </div>
+          <div>
+            <label for="email">E-mail do Google Drive (opcional)</label>
+            <input id="email" type="email" maxlength="254" autocomplete="off" />
+          </div>
+        </div>
+        <p class="suave">Nome e e-mail ficam só no seu registro local. A licença não leva dado pessoal nenhum.</p>
+
+        <div class="grade">
+          <div>
+            <label for="validade">Validade</label>
+            <select id="validade">
+              <option value="7">7 dias</option>
+              <option value="30">30 dias</option>
+              <option value="90" selected>90 dias</option>
+              <option value="365">1 ano</option>
+              <option value="data">Até uma data…</option>
+            </select>
+            <input id="validade-data" type="date" hidden />
+          </div>
+          <fieldset>
+            <legend>Plataformas</legend>
+            <div id="plataformas"></div>
+          </fieldset>
+        </div>
+
+        <label for="senha">Senha da chave administrativa</label>
+        <input id="senha" type="password" autocomplete="current-password" required />
+        <button id="botao-emitir" type="submit">Gerar licença</button>
+      </form>
+
+      <div id="resultado" class="resultado" hidden>
+        <h3>Licença pronta</h3>
+        <p>Devolva este código à pessoa pela mesma conversa. Ele só funciona no navegador que gerou o pedido.</p>
+        <textarea id="licenca" rows="6" readonly spellcheck="false"></textarea>
+        <div class="acoes">
+          <button id="copiar" type="button">Copiar código</button>
+          <button id="nova" type="button" class="secundario">Gerar outra</button>
+        </div>
+        <p class="suave">Arquivo salvo em <code id="arquivo"></code>.</p>
+        <p class="suave">Lembre: compartilhe o arquivo do jogo no Google Drive com o e-mail da pessoa (modo Restrito).</p>
+      </div>
+    </section>
+
+    <!-- Lista -->
+    <section id="sec-lista" class="painel" hidden>
+      <h2>Licenças emitidas</h2>
+      <p id="lista-vazia" class="suave">Nenhuma licença emitida ainda.</p>
+      <div class="tabela-rolagem">
+        <table id="tabela" hidden>
+          <thead><tr><th>Quem</th><th>Situação</th><th>Validade</th><th>Plataformas</th><th>Ações</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Publicação -->
+    <section id="sec-publico" class="painel" hidden>
+      <h2>Para o site (Netlify)</h2>
+      <p>Só dados públicos. Atualize no Netlify e faça um novo deploy quando mudarem.</p>
+      <label for="jwks">ACCESS_ISSUER_PUBLIC_KEY (e src/security/issuer-public-keys.json)</label>
+      <textarea id="jwks" rows="3" readonly spellcheck="false"></textarea>
+      <button id="copiar-jwks" type="button" class="secundario">Copiar chave pública</button>
+      <label for="revogadas">ACCESS_REVOKED_IDS</label>
+      <textarea id="revogadas" rows="2" readonly spellcheck="false"></textarea>
+      <button id="copiar-revogadas" type="button" class="secundario">Copiar revogadas</button>
+      <details>
+        <summary>Rotação da chave</summary>
+        <p>Cria uma chave nova para emitir. As antigas continuam na chave pública, então as licenças já emitidas seguem valendo.</p>
+        <form id="form-rotacao">
+          <label for="rot-senha">Senha da chave nova</label>
+          <input id="rot-senha" type="password" autocomplete="new-password" required />
+          <label for="rot-repetir">Repita a senha</label>
+          <input id="rot-repetir" type="password" autocomplete="new-password" required />
+          <button type="submit" class="secundario">Criar chave nova</button>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="dialogo-revogar">
+    <form method="dialog" id="form-revogar">
+      <h3>Revogar licença</h3>
+      <p id="revogar-quem"></p>
+      <label for="motivo">Motivo (opcional, só no registro)</label>
+      <input id="motivo" maxlength="200" />
+      <p class="suave">Depois: atualize ACCESS_REVOKED_IDS no Netlify e tire a pessoa do compartilhamento no Drive.</p>
+      <div class="acoes">
+        <button value="sim" type="submit" class="perigo">Revogar</button>
+        <button value="nao" type="submit" class="secundario">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

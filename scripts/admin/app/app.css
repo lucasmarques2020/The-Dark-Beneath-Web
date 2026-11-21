@@ -1,0 +1,80 @@
+@font-face { font-family: "Cinzel"; src: url("/fontes/cinzel.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fontes/cormorant.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --abismo: #080f13;
+  --painel: #0f1d24;
+  --linha: #26414a;
+  --texto: #e6dcc6;
+  --suave: #a9a08c;
+  --ouro: #c7a970;
+  --bio: #4cc7bd;
+  --erro: #e07a6a;
+  --ok: #7fcf9a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--abismo); color: var(--texto);
+  font: 500 1.15rem/1.5 "Cormorant Garamond", Garamond, Georgia, serif;
+}
+h1, h2, h3, legend, label, button, th { font-family: "Cinzel", Georgia, serif; }
+h1 { font-size: 1.35rem; letter-spacing: 0.06em; margin: 0; color: var(--ouro); }
+h2 { font-size: 1.1rem; letter-spacing: 0.08em; margin: 0 0 1rem; color: var(--ouro); }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; color: var(--ouro); }
+code { font-family: ui-monospace, monospace; font-size: 0.85rem; word-break: break-all; color: var(--bio); }
+.suave { color: var(--suave); font-size: 1rem; }
+.erro { color: var(--erro); }
+.ok { color: var(--ok); }
+
+.topo {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--linha); background: #050a0d;
+}
+.topo img { inline-size: 4.5rem; block-size: auto; }
+.topo p { margin: 0.15rem 0 0; }
+.topo #sair { margin-inline-start: auto; }
+
+main { max-inline-size: 60rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 4rem; display: grid; gap: 1.5rem; }
+.painel { background: var(--painel); border: 1px solid var(--linha); padding: clamp(1rem, 3vw, 1.75rem); }
+
+label, legend { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--suave); margin: 1rem 0 0.35rem; }
+fieldset { border: 0; padding: 0; margin: 0; }
+fieldset label { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 1.05rem; color: var(--texto); margin: 0.3rem 0; }
+input, select, textarea {
+  inline-size: 100%; background: #071116; color: var(--texto); border: 1px solid var(--linha); padding: 0.55rem 0.7rem;
+  font: inherit; font-size: 1.05rem;
+}
+input[type="checkbox"] { inline-size: auto; accent-color: var(--ouro); }
+textarea { font-family: ui-monospace, monospace; font-size: 0.82rem; word-break: break-all; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--bio); outline-offset: 2px;
+}
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.25rem; }
+#validade-data { margin-top: 0.5rem; }
+
+button {
+  margin-top: 1.1rem; padding: 0.6rem 1.2rem; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--abismo); background: linear-gradient(180deg, #c7a970, #9c7f4c); border: 1px solid var(--ouro); cursor: pointer;
+}
+button:hover { background: linear-gradient(180deg, #dcc185, #ad8f57); }
+button:disabled { opacity: 0.55; cursor: progress; }
+button.secundario, button.discreto { color: var(--texto); background: transparent; border-color: var(--linha); }
+button.secundario:hover, button.discreto:hover { border-color: var(--ouro); color: var(--ouro); background: transparent; }
+button.discreto { margin-top: 0; }
+button.perigo { background: #7a2f26; border-color: var(--erro); color: var(--texto); }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.resultado { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
+.tabela-rolagem { overflow-x: auto; }
+table { inline-size: 100%; border-collapse: collapse; font-size: 1rem; }
+th { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--suave); text-align: start; padding: 0.4rem; border-bottom: 1px solid var(--linha); }
+td { padding: 0.5rem 0.4rem; border-bottom: 1px solid #1a2d34; vertical-align: top; }
+td button { margin: 0 0.4rem 0.3rem 0; padding: 0.3rem 0.6rem; font-size: 0.65rem; }
+.estado-ativa { color: var(--ok); }
+.estado-revogada { color: var(--erro); }
+.estado-expirada { color: var(--suave); }
+details { margin-top: 1.5rem; }
+summary { cursor: pointer; font-family: "Cinzel", Georgia, serif; font-size: 0.85rem; color: var(--suave); }
+dialog { background: var(--painel); color: var(--texto); border: 1px solid var(--ouro); max-inline-size: 30rem; }
+dialog::backdrop { background: rgb(0 0 0 / 0.65); }

@@ -31,7 +31,9 @@ src/
 shared/security/protocol.ts protocolo comum a navegador, funções e scripts
 netlify/functions/          access-status, access-challenge, access-download (.mts)
 netlify/lib/server.ts       validação, configuração com falha segura, licença, desafio, prova de posse
+scripts/admin/core.ts       núcleo administrativo (chave, conferência, emissão, revogação)
 scripts/admin/access.ts     CLI administrativo (Node, local)
+scripts/admin/app/          TDB Licenças: interface local (127.0.0.1 + token) e empacotar_appimage.sh
 scripts/build/              preparar_imagens.py (WebP a partir do jogo), prerender-meta.ts (<head>, sitemap)
 public/images/              imagens geradas (WebP) e a de compartilhamento
 ```

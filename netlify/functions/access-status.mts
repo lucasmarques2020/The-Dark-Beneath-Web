@@ -7,7 +7,7 @@ export default handle("access-status", async (req) => {
   const { claims } = await verifyLicense(body.license);
   return json(200, {
     ok: true,
-    licenca: { id: claims.jti, nome: claims.name, permissoes: claims.perms, inicio: claims.nbf, expira: claims.exp },
+    licenca: { id: claims.jti, permissoes: claims.perms, inicio: claims.nbf, expira: claims.exp },
   });
 });
 

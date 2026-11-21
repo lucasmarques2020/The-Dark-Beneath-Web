@@ -21,8 +21,8 @@ async function forgetBrowser() {
     <section class="section">
       <div class="container">
         <ol class="passos">
-          <li><strong>Solicite.</strong> Gere o código aqui e envie ao desenvolvedor.</li>
-          <li><strong>Aguarde.</strong> Se aprovado, ele libera o arquivo para o seu e-mail no Google Drive e envia uma licença.</li>
+          <li><strong>Solicite.</strong> Gere o seu código aqui com um clique e envie ao desenvolvedor numa conversa particular, junto com o e-mail do seu Google Drive.</li>
+          <li><strong>Aguarde.</strong> Se aprovado, ele libera o arquivo para o seu e-mail no Google Drive e devolve um código de licença.</li>
           <li><strong>Ative.</strong> Cole a licença neste mesmo navegador.</li>
           <li><strong>Baixe.</strong> Na página de download, com a licença válida.</li>
         </ol>

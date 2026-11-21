@@ -16,7 +16,7 @@ Nada foi configurado no Drive. Os passos abaixo são seus.
 
 1. Receba o código `TDB-REQ-…` e confirme por outro canal quem mandou.
 2. `npm run access:grant -- --request "…" --expires-in 90d`.
-3. No Drive, compartilhe o arquivo com o **e-mail da solicitação**, como leitor.
+3. No Drive, compartilhe o arquivo com o **e-mail que a pessoa informou na conversa**, como leitor.
 4. Envie a licença (código ou `.tdblicense`).
 
 A licença do site **não** dá permissão no Drive, e a permissão no Drive não depende do site: as duas são necessárias.

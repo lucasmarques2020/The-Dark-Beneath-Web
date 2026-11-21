@@ -4,7 +4,7 @@
 - o arquivo do jogo (no Google Drive);
 - o link do Drive;
 - a chave administrativa privada;
-- o registro de licenças (nomes e e-mails);
+- o registro de licenças (anotações de quem pediu e e-mails do Drive; os códigos em si não levam dados pessoais);
 - as chaves privadas dos navegadores;
 - a disponibilidade do portal.
 
@@ -30,5 +30,5 @@
 | 11 | Configuração ausente ou errada | Falha segura (503) sem detalhes | Indisponibilidade até corrigir |
 | 12 | Vazamento por logs | Nada sensível registrado (só tipo de erro e 8 caracteres do `jti`) | — |
 | 13 | Clickjacking ou injeção no site | CSP restrita (`script-src 'self'`), `frame-ancestors 'none'`, `X-Frame-Options DENY`, sem `v-html` | `style-src-attr 'unsafe-inline'` (estilos de atributo do Vue) |
-| 14 | Engenharia social: pedido falso | Aprovação manual; o script mostra nome, e-mail, data e thumbprint | Confirmar por outro canal quem enviou |
+| 14 | Engenharia social: pedido falso | Aprovação manual; a ferramenta confere a assinatura e mostra data, thumbprint e licenças anteriores da mesma chave | Confirmar por outro canal quem enviou |
 | 15 | Indexação das páginas privadas | `noindex` e fora do sitemap | `noindex` não é segurança: a proteção está nas funções |

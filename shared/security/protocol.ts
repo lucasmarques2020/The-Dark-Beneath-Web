@@ -12,7 +12,8 @@
 
 import { calculateJwkThumbprint, type JWK } from "jose";
 
-export const PROTOCOL_VERSION = 1;
+/** v2 (WEB.1.2): solicitação e licença sem nome nem e-mail — os códigos não carregam dados pessoais. */
+export const PROTOCOL_VERSION = 2;
 export const REQUEST_PREFIX = "TDB-REQ-";
 export const LICENSE_PREFIX = "TDB-LIC-";
 export const ISSUER = "the-dark-beneath";
@@ -129,8 +130,6 @@ export async function thumbprint(jwk: PublicEcJwk): Promise<string> {
 export interface RequestClaims {
   v: number;
   rid: string;
-  name: string;
-  email: string;
   jkt: string;
   iat: number;
   nonce: string;
@@ -167,7 +166,8 @@ export function validateRequestClaims(payload: unknown, nowSeconds: number): Req
   if (typeof p.nonce !== "string" || !/^[A-Za-z0-9_-]{22,64}$/.test(p.nonce)) throw new Error("valor aleatório inválido");
   if (typeof p.iat !== "number" || !Number.isInteger(p.iat)) throw new Error("data de criação inválida");
   if (p.iat > nowSeconds + CLOCK_SKEW_SECONDS) throw new Error("data de criação no futuro");
-  return { v: PROTOCOL_VERSION, rid: p.rid, name: validateName(p.name), email: validateEmail(p.email), jkt: p.jkt, iat: p.iat, nonce: p.nonce };
+  if ("name" in p || "email" in p) throw new Error("a solicitação não deve conter dados pessoais");
+  return { v: PROTOCOL_VERSION, rid: p.rid, jkt: p.jkt, iat: p.iat, nonce: p.nonce };
 }
 
 // --- Licença ------------------------------------------------------------------------------------------------------
@@ -178,8 +178,6 @@ export interface LicenseClaims {
   iss: string;
   aud: string | string[];
   sub: string;
-  name: string;
-  email: string;
   perms: string[];
   cnf: { jkt: string; jwk: PublicEcJwk };
   iat: number;
@@ -208,7 +206,7 @@ export async function validateLicenseClaims(payload: unknown): Promise<LicenseCl
   if (typeof cnf.jkt !== "string" || (await thumbprint(jwk)) !== cnf.jkt) throw new Error("thumbprint da licença não confere");
   return {
     ver: PROTOCOL_VERSION, jti: p.jti, iss: String(p.iss), aud: p.aud as string | string[], sub: p.sub,
-    name: validateName(p.name), email: validateEmail(p.email), perms, cnf: { jkt: cnf.jkt, jwk },
+    perms, cnf: { jkt: cnf.jkt, jwk },
     iat: p.iat as number, nbf: p.nbf as number, exp: p.exp as number,
   };
 }

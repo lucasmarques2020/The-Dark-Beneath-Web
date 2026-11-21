@@ -42,8 +42,8 @@ export function useAccess() {
     configured: issuerConfigured(),
     hasValidLicense: computed(() => state.license?.state === "valida"),
     refresh,
-    async request(name: string, email: string) {
-      state.identity = await createIdentity(name, email);
+    async request() {
+      state.identity = await createIdentity();
       state.license = null;
       return state.identity;
     },

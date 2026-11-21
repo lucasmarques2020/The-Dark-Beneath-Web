@@ -17,7 +17,7 @@ async function submit() {
   try {
     const result = await activate(code.value);
     message.value = result.state === "valida"
-      ? { ok: true, text: `Licença ativada para ${result.claims.name}.` }
+      ? { ok: true, text: "Licença ativada neste navegador." }
       : { ok: false, text: result.reason };
   } finally {
     busy.value = false;

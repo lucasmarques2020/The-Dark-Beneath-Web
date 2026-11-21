@@ -8,9 +8,11 @@ depende da sua aprovação.
 
 O site é público. A distribuição não é. Não existe cadastro com senha:
 
-1. **Solicitação.** O navegador do amigo gera uma chave ECDSA P-256 **não exportável**, guarda no IndexedDB e assina
-   uma solicitação (`TDB-REQ-…`) com ela. O amigo envia o código à mão.
-2. **Licença.** O administrador confere o código no próprio computador e emite uma licença (`TDB-LIC-…`), assinada
+1. **Solicitação.** Com um clique, o navegador do amigo gera uma chave ECDSA P-256 **não exportável**, guarda no
+   IndexedDB e assina uma solicitação (`TDB-REQ-…`) com ela. O amigo envia o código à mão (ex.: WhatsApp, em
+   conversa particular), junto com o e-mail do Google Drive.
+2. **Licença.** O administrador confere o código no próprio computador, no AppImage **TDB Licenças** ou na linha
+   de comando, e emite uma licença (`TDB-LIC-…`), assinada
    com a **chave administrativa** (ES256). A licença é presa à chave do navegador pelo thumbprint (`cnf.jkt`).
 3. **Ativação.** O navegador confere a licença localmente (assinatura, validade, chave) e a guarda no IndexedDB.
 4. **Download.** O navegador pede um **desafio** à função, assina com a chave privada (**prova de posse**) e recebe o
@@ -23,7 +25,7 @@ O site é público. A distribuição não é. Não existe cadastro com senha:
 | Chave do navegador | ECDSA P-256 (Web Crypto), privada não exportável | IndexedDB do navegador |
 | Solicitação | JWS compacto ES256 (`typ` `tdb-request+jwt`), chave pública no cabeçalho `jwk` | `shared/security/protocol.ts`, `src/services/identity.ts` |
 | Identidade da chave | Thumbprint RFC 7638, SHA-256, base64url | `jose.calculateJwkThumbprint` |
-| Licença | JWT ES256 (`typ` `tdb-license+jwt`, `kid` da chave administrativa) | `scripts/admin/access.ts` |
+| Licença | JWT ES256 (`typ` `tdb-license+jwt`, `kid` da chave administrativa) | `scripts/admin/core.ts` |
 | Desafio | JWT HS256 (`typ` `tdb-challenge+jwt`), segredo só no servidor, 90 s | `netlify/lib/server.ts` |
 | Prova de posse | ECDSA P-256 / SHA-256 sobre `TDB-POP-v1.` + desafio | navegador assina, função verifica |
 | Chave administrativa | EC P-256; privada em PKCS#8 cifrada (AES-256-CBC, senha) | `~/.config/the-dark-beneath-access/` |
@@ -33,18 +35,30 @@ Base64 só como transporte, nunca como proteção.
 
 ## Conteúdo dos códigos
 
+Protocolo **v2** (WEB.1.2): os códigos não levam nome nem e-mail. A identificação de quem pediu fica só na conversa
+e na anotação do registro local do administrador.
+
 **Solicitação** (`TDB-REQ-` + JWS):
-- carga: `v`, `rid` (UUID), `name`, `email`, `jkt`, `iat`, `nonce`;
+- carga: `v`, `rid` (UUID), `jkt`, `iat`, `nonce` (uma solicitação com `name` ou `email` é recusada);
 - cabeçalho: `alg`, `typ`, `jwk` (pública).
 
 **Licença** (`TDB-LIC-` + JWT):
-- `ver`, `jti` (UUID), `iss` `the-dark-beneath`, `aud` `tdb-early-access`, `sub` (o `rid`), `name`, `email`;
+- `ver`, `jti` (UUID), `iss` `the-dark-beneath`, `aud` `tdb-early-access`, `sub` (o `rid`);
 - `perms` (`download:linux-x64`, `download:windows-x64`, `download:macos`);
 - `cnf.jkt` e `cnf.jwk`;
 - `iat`, `nbf`, `exp`;
 - cabeçalho com `kid`.
 
-Os códigos não têm nada secreto: dá para lê-los. A segurança vem da **assinatura** e da **posse da chave privada**.
+Os códigos não têm nada secreto nem pessoal: quem decodificar vê só identificadores aleatórios, a chave pública do
+navegador, as plataformas e a validade. A segurança vem da **assinatura** e da **posse da chave privada**:
+
+- o site só tem a chave **pública** do administrador. Ele consegue dizer se um código é válido, mas ninguém que baixe
+  o site consegue **criar** um código válido nem alterar um (a assinatura deixa de conferir);
+- um código copiado não serve em outro navegador: o download exige assinar um desafio com a chave privada que só
+  existe no navegador que fez o pedido.
+
+Um "hash" conferido pelo site (sem assinatura) não teria essa propriedade: o que o site usa para conferir estaria no
+próprio site, e qualquer um poderia fabricar códigos. Por isso a conferência é por assinatura digital.
 
 ## Conferências
 

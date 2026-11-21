@@ -58,7 +58,7 @@ async function download(release: string, platform: Platform) {
     <section class="painel estado" aria-labelledby="titulo-licenca">
       <h2 id="titulo-licenca">Sua licença</h2>
       <dl>
-        <dt>Nome</dt><dd>{{ claims.name }}</dd>
+        <dt>Licença</dt><dd>{{ claims.jti.slice(0, 8) }}</dd>
         <dt>Situação</dt>
         <dd>
           <span v-if="server === 'conferindo'">Conferindo no servidor…</span>
