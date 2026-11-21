@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.netlify/
+*.local
+.env
+.env.*
+!.env.example
+# Credenciais e registros administrativos NUNCA entram no repositório (ficam em ~/.config/the-dark-beneath-access).
+*.pem
+*.key
+*.tdblicense
+registro*.json
+access-home/
+# Sistema
+.DS_Store
+*.log
