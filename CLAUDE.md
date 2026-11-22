@@ -30,7 +30,8 @@ altera.
 
 ## Acesso antecipado (desde 2026-11-21)
 
-`/acesso` é só uma candidatura de brincadeira: o formulário não envia nada e termina num botão para o WhatsApp do
+`/acesso` é uma candidatura de brincadeira: o formulário vai para o Netlify Forms ("candidatura", modelo em
+`index.html`; o aviso por e-mail é configurado no painel, nunca no código) e termina num botão para o WhatsApp do
 desenvolvedor (`WHATSAPP_URL` em `src/content/site.ts`). O link do jogo é mandado por ele, individualmente. O portal
 de licenças saiu do site (página `/download` e código do navegador); as Functions, `shared/security` e o TDB Licenças
 continuam no repositório, sem uso, e os documentos de segurança descrevem esse portal desativado.

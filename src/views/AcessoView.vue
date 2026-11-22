@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// Pedido de acesso "solene": um formulário que não envia nada a lugar nenhum. No fim, um botão abre o WhatsApp do
-// desenvolvedor com uma mensagem pronta. O link do jogo é mandado depois, individualmente, por ele.
+// Pedido de acesso "solene": a candidatura vai para o Netlify Forms (formulário "candidatura", modelo estático em
+// index.html), que avisa o desenvolvedor por e-mail (configurado no painel do Netlify, nunca no código). No fim, um
+// botão abre o WhatsApp dele com uma mensagem pronta. O link do jogo é mandado depois, individualmente, por ele.
 import { computed, nextTick, ref } from "vue";
 import PageIntro from "@/components/layout/PageIntro.vue";
 import AppButton from "@/components/ui/AppButton.vue";
@@ -15,13 +16,34 @@ const bugs = ref(false);
 const devorado = ref(false);
 const enviado = ref(false);
 const final = ref<HTMLElement | null>(null);
+const erro = ref("");
+const enviando = ref(false);
+const entregue = ref(false);
 const faltam = computed(() => Math.max(0, MIN_MOTIVO - motivo.value.trim().length));
 
 const SOBREVIVENCIA = ["Menos de um minuto", "O suficiente para gritar", "Até o barco afundar", "Eu sou o Kraken"];
 const FUNCOES = ["Lenhador incansável", "Pescador de desculpas", "Construtor de muralhas tortas", "Quem só observa e dá palpite"];
 
 async function enviar() {
-  if (faltam.value > 0) return;
+  erro.value = "";
+  if (faltam.value > 0) {
+    erro.value = `O motivo ainda está curto: faltam ${faltam.value} caracteres.`;
+    document.getElementById("motivo")?.focus();
+    return;
+  }
+  enviando.value = true;
+  try {
+    const corpo = new URLSearchParams({
+      "form-name": "candidatura", "bot-field": "", nome: nome.value.trim(), motivo: motivo.value.trim(), kraken: kraken.value,
+      funcao: funcao.value, bugs: bugs.value ? "sim" : "não", devorado: devorado.value ? "sim" : "não",
+    });
+    const resposta = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo.toString() });
+    entregue.value = resposta.ok;
+  } catch {
+    entregue.value = false;
+  } finally {
+    enviando.value = false;
+  }
   enviado.value = true;
   await nextTick();
   final.value?.focus();
@@ -43,7 +65,7 @@ async function enviar() {
           <input id="nome" v-model="nome" class="campo" autocomplete="nickname" required maxlength="60" />
 
           <label class="rotulo" for="motivo">Por que você merece jogar The Dark Beneath?</label>
-          <textarea id="motivo" v-model="motivo" class="campo" rows="5" required maxlength="1500" aria-describedby="motivo-dica" />
+          <textarea id="motivo" v-model="motivo" class="campo" rows="5" required :minlength="MIN_MOTIVO" maxlength="1500" aria-describedby="motivo-dica" />
           <p id="motivo-dica" class="muted dica">
             {{ faltam > 0 ? `Capriche: faltam ${faltam} caracteres para o capitão sequer ler.` : "O capitão está quase convencido." }}
           </p>
@@ -74,8 +96,9 @@ async function enviar() {
             </label>
           </fieldset>
 
+          <p v-if="erro" class="erro" role="alert">{{ erro }}</p>
           <div class="acoes">
-            <AppButton type="submit">Enviar candidatura</AppButton>
+            <AppButton type="submit" :disabled="enviando">{{ enviando ? "Enviando ao capitão…" : "Enviar candidatura" }}</AppButton>
           </div>
         </form>
 
@@ -87,7 +110,8 @@ async function enviar() {
           <div class="acoes">
             <AppButton :href="WHATSAPP_URL" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</AppButton>
           </div>
-          <p class="muted dica">Nada do que você escreveu foi enviado para lugar nenhum. O capitão nunca vai ler. Talvez seja melhor assim.</p>
+          <p v-if="entregue" class="muted dica">Sua candidatura chegou ao capitão. Ele vai ler. Infelizmente.</p>
+          <p v-else class="muted dica">A candidatura não chegou ao capitão (falha no envio), mas o WhatsApp continua funcionando.</p>
         </div>
       </div>
     </section>

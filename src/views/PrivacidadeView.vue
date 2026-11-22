@@ -8,9 +8,9 @@ import PageIntro from "@/components/layout/PageIntro.vue";
     <section class="section">
       <div class="container prose">
         <h2>O que o site usa</h2>
-        <p>Nenhum dado pessoal. O site não tem cadastro, login nem banco de dados.</p>
+        <p>Só o que você escrever na candidatura ao acesso antecipado. O site não tem cadastro nem login.</p>
         <h2>A candidatura</h2>
-        <p>O formulário da página de acesso antecipado fica só no seu navegador: nada do que você escreve é enviado ou guardado, e some quando você sai da página.</p>
+        <p>Ao enviar a candidatura, o que você escreveu (nome ou apelido e as respostas) é recebido pelo serviço de formulários do Netlify, que hospeda o site, e encaminhado por e-mail ao desenvolvedor. Não é publicado nem usado para outra coisa. Para pedir que seja apagado, fale com o desenvolvedor.</p>
         <h2>O WhatsApp</h2>
         <p>O botão do fim abre o WhatsApp com uma mensagem pronta para o desenvolvedor. A partir daí, a conversa segue as regras de privacidade do WhatsApp. O link do jogo, quando houver convite, é mandado por ele diretamente.</p>
         <h2>Sem rastreamento</h2>
