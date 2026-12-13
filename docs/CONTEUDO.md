@@ -2,7 +2,9 @@
 
 ## Fonte da verdade
 
-O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`:
+O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`, e atualizado em 2026-12-13 até a Etapa
+32M.46 (`45d85d4`). Daqui em diante, cada etapa do jogo atualiza o site junto (README do jogo, diário, `releases.json` e
+`game.ts`):
 
 | Conteúdo | Origem no jogo |
 |---|---|
@@ -16,7 +18,7 @@ O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`:
 | Tempestade | `StormController` |
 | Modos do Kraken | `CreatureSpawner` |
 | Visão | GDD |
-| Histórico | `RESUMO_ETAPAS.md` |
+| Histórico | `RESUMO_ETAPAS.md` e `README.md` do jogo ("Últimas mudanças") |
 
 **Arquivos do site:**
 - `src/content/game.ts`: pitch, pilares, ciclo, objetivos, recursos, construções, embarcações, habilidades,
@@ -29,22 +31,20 @@ O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`:
 
 | Situação | Significado |
 |---|---|
-| `disponivel` | Está na versão 32M.1 (a última preparada para o acesso antecipado) |
-| `implementado` | Está no código mais recente (32M.2 a 32M.4), sem pacote e sem avaliação no jogo |
+| `disponivel` | Está no build de teste mais recente distribuído no acesso antecipado (build-04, Etapa 32M.46) |
+| `implementado` | Está no código mais recente, ainda sem build |
 | `em-desenvolvimento` | Em trabalho; pode mudar (ex.: correção do minimapa) |
 | `planejado` | Previsto no design, não implementado (ex.: campanha e legado, Biblioteca em três níveis) |
 
-**Itens marcados `implementado`:**
-- naufrágios junto às descobertas;
-- torres e arpões contra os braços do Kraken;
-- corpo do Kraken com esqueleto.
+**Itens marcados `implementado` (2026-12-13):** nenhum novo; os da 32M.2 a 32M.4 (naufrágios junto às descobertas, torres
+e arpões contra os braços do Kraken, corpo do Kraken com esqueleto) estão no build-04 e passaram a `disponivel`.
 
 **O que o site NÃO afirma:**
 - que existe vitória ou campanha;
 - que o minimapa está corrigido;
 - que os novos modelos da Casa e do Armazém estão integrados;
 - requisitos mínimos;
-- versões para Windows ou macOS.
+- que as versões para Windows ou macOS foram testadas (existem no build-04, sem validação em máquina real).
 
 ## Regras editoriais
 

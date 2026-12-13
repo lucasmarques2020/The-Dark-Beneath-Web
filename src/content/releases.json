@@ -1,13 +1,61 @@
 {
   "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
-  "atual": "32m1",
+  "atual": "32m46",
   "desenvolvimento": {
-    "head": "2c9a38e",
-    "etapa": "32M.4",
-    "data": "2026-11-21",
-    "nota": "Código mais recente, ainda sem pacote. As novidades da 32M.2 em diante não estão em nenhuma versão para download."
+    "head": "45d85d4",
+    "etapa": "32M.46",
+    "data": "2026-12-13",
+    "nota": "Código mais recente: é o mesmo do build de teste 32M.46."
   },
   "versoes": [
+    {
+      "id": "32m46",
+      "nome": "Teste interno 32M.46 (build-04)",
+      "etapa": "32M.46",
+      "head": "45d85d4",
+      "data": "2026-12-13",
+      "canal": "acesso-antecipado-privado",
+      "status": "aguardando-liberacao",
+      "resumo": "Pesca na margem e de barco, ciclones, Kraken nas travessias, bestiário com peles novas e o Arauto dos Abismos refeito.",
+      "mudancas": [
+        "Pesca na margem e pesca de barco em ciclo automático até o armazém.",
+        "Ciclones que arrancam árvores, pessoas e construções, com redemoinhos no mar e o chão rachado.",
+        "Kraken caça longe das ilhas, com braços que se chocam e golpes de vários lados; arremessa barcos.",
+        "Arauto dos Abismos com pele e animações novas; peles novas para o resto do bestiário, animais, rochas e pessoas.",
+        "Partida nova com 200 de cada recurso; armazém já no nível máximo.",
+        "Builds para Linux, Windows e macOS (Windows e macOS sem validação em máquina real)."
+      ],
+      "requisitos": [
+        "Linux x86_64 (AppImage), Windows x64 (.zip) ou macOS universal (.zip).",
+        "Requisitos mínimos e recomendados ainda em avaliação."
+      ],
+      "pacotes": [
+        {
+          "plataforma": "linux-x64",
+          "formato": "AppImage",
+          "arquivo": "TheDarkBeneath-linux-x86_64-45d85d4-32m46-test.AppImage",
+          "tamanho_bytes": 344107512,
+          "sha256": "89299acf109a05b4a577215cb7ba7db30f317b695bfcf8c0585867c9bb4e7e69",
+          "publicado": false
+        },
+        {
+          "plataforma": "windows-x64",
+          "formato": "ZIP",
+          "arquivo": "TheDarkBeneath-windows-x86_64-45d85d4-32m46-test.zip",
+          "tamanho_bytes": 352116550,
+          "sha256": "83df8ef0a78d1e72b4045adbeb9254155be280330eb994424283c2feb2c7d5b8",
+          "publicado": false
+        },
+        {
+          "plataforma": "macos",
+          "formato": "ZIP",
+          "arquivo": "TheDarkBeneath-macos-universal-45d85d4-32m46-test.zip",
+          "tamanho_bytes": 374836265,
+          "sha256": "89e87451c3573dd17a6d864a76a91110e429f7f13c59b2a464ce573124e95fdc",
+          "publicado": false
+        }
+      ]
+    },
     {
       "id": "32m1",
       "nome": "Teste interno 32M.1",
@@ -37,8 +85,18 @@
           "sha256": "b4e4125c57dfe521497b08cbf7fbae8f748429720fb3336def6815e5eb38e955",
           "publicado": false
         },
-        { "plataforma": "windows-x64", "formato": "Executável", "publicado": false, "indisponivel": "Em breve" },
-        { "plataforma": "macos", "formato": "Aplicativo", "publicado": false, "indisponivel": "Sem previsão" }
+        {
+          "plataforma": "windows-x64",
+          "formato": "Executável",
+          "publicado": false,
+          "indisponivel": "Em breve"
+        },
+        {
+          "plataforma": "macos",
+          "formato": "Aplicativo",
+          "publicado": false,
+          "indisponivel": "Sem previsão"
+        }
       ]
     }
   ]

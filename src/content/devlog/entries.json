@@ -1,5 +1,60 @@
 [
   {
+    "slug": "pesca-e-vila",
+    "date": "2026-12-13",
+    "stage": "32M.46",
+    "title": "Pesca na margem e de barco",
+    "summary": "Agora dá para pescar: perto da água, as pessoas pescam com vara e levam os peixes ao armazém como numa coleta; o barco sai sozinho para o mar, enche o porão, volta e a tripulação descarrega.",
+    "changes": [
+      "Pesca na margem: o botão Pescar habilita perto da água; o pesqueiro repõe os peixes com o tempo.",
+      "Pesca de barco em ciclo automático: vai, pesca, volta à margem, a tripulação leva ao armazém e reembarca.",
+      "Partida nova com 200 de cada recurso; o armazém já nasce no nível máximo.",
+      "Cartão de várias pessoas mais claro e os sons de obra e de coleta de antes de volta."
+    ],
+    "availability": "publicada",
+    "image": {
+      "key": "galeria/cais",
+      "alt": "Cais da vila com embarcações no mar"
+    }
+  },
+  {
+    "slug": "monstros-renovados",
+    "date": "2026-12-13",
+    "stage": "32M.44",
+    "title": "Monstros, animais e pessoas com peles novas",
+    "summary": "O Arauto dos Abismos ganhou pele própria e animações refeitas, e o resto do bestiário seguiu o mesmo caminho: carapaças envernizadas com cracas, coral apagado, carne viscosa com veias que pulsam.",
+    "changes": [
+      "Arauto dos Abismos: escamas oleosas, muco, veias que pulsam, asas translúcidas e rasgadas; animações novas de respiração, passos e ataque.",
+      "Caranguejo-titã, Cria das profundezas, Colosso de coral, sereias e Viúva da maré com peles novas.",
+      "Javalis e veados com pelagem; rochas lascadas com líquen e musgo; amoras maiores e brilhantes.",
+      "Pessoas com pele mais realista, costuras e sombra nas dobras da roupa.",
+      "Crateras e rachaduras no chão depois de raios, ciclones e dos passos do Arauto."
+    ],
+    "availability": "publicada",
+    "image": {
+      "key": "bestiario/abyss_herald",
+      "alt": "Ilustração a tinta do Arauto dos Abismos, do Bestiário do jogo"
+    }
+  },
+  {
+    "slug": "ciclones-e-kraken",
+    "date": "2026-12-13",
+    "stage": "32M.42",
+    "title": "Ciclones e um Kraken mais esperto",
+    "summary": "Tempestades fortes trazem ciclones que arrancam árvores, pessoas e construções e abrem redemoinhos no mar. O Kraken passou a caçar nas travessias, longe das ilhas, com braços que se chocam e golpeiam de vários lados.",
+    "changes": [
+      "Ciclone com funil em camadas, raios em volta, redemoinho no mar e tudo girando em volta dele.",
+      "Kraken: só ataca longe da costa ou depois de uma briga com outro monstro; braços com física e golpes de vários lados; arremessa barcos.",
+      "Água sem o pixelado da costa; construções, árvores e barcos saem de cena com desabamento, queda ou naufrágio, não somem de uma vez.",
+      "Sons das criaturas refeitos a partir de gravações livres (CC0)."
+    ],
+    "availability": "publicada",
+    "image": {
+      "key": "galeria/tempestade",
+      "alt": "A vila sob uma tempestade, com chuva e mar agitado"
+    }
+  },
+  {
     "slug": "corpo-do-kraken",
     "date": "2026-11-21",
     "stage": "32M.4",
@@ -10,8 +65,11 @@
       "Seis animações: respirar, contrair, emergir, submergir, recuar e ameaçar (cinco ligadas ao jogo).",
       "Preparação para trocar casas, armazéns e vegetação por modelos profissionais."
     ],
-    "availability": "desenvolvimento",
-    "image": { "key": "bestiario/kraken", "alt": "Ilustração a tinta do Kraken, do Bestiário do jogo" }
+    "availability": "anterior",
+    "image": {
+      "key": "bestiario/kraken",
+      "alt": "Ilustração a tinta do Kraken, do Bestiário do jogo"
+    }
   },
   {
     "slug": "progressao-naval",
@@ -25,8 +83,11 @@
       "Espuma do oceano com ciclo de vida: nasce, se rasga e some.",
       "Rochas com musgo no interior úmido das ilhas."
     ],
-    "availability": "desenvolvimento",
-    "image": { "key": "galeria/kraken-bracos", "alt": "Captura do jogo: os braços do Kraken cercam uma galé" }
+    "availability": "anterior",
+    "image": {
+      "key": "galeria/kraken-bracos",
+      "alt": "Captura do jogo: os braços do Kraken cercam uma galé"
+    }
   },
   {
     "slug": "biblioteca-e-livros",
@@ -40,8 +101,11 @@
       "Naufrágios nas praias e nos recifes.",
       "Normal e espuma de ondas reais no mar aberto."
     ],
-    "availability": "publicada",
-    "image": { "key": "galeria/biblioteca", "alt": "Captura do jogo: a Biblioteca" }
+    "availability": "anterior",
+    "image": {
+      "key": "galeria/biblioteca",
+      "alt": "Captura do jogo: a Biblioteca"
+    }
   },
   {
     "slug": "biblioteca-armas-e-muralhas",
@@ -49,9 +113,17 @@
     "stage": "32L",
     "title": "Armas, Biblioteca, muralhas e portos",
     "summary": "A forja passou a fazer lança, arpão e arco; a Biblioteca guarda os Bestiários recuperados; muralhas, portões e o cais em três níveis deram forma à vila.",
-    "changes": ["Arco e armas em três níveis.", "Bestiários e Biblioteca.", "Cais em três níveis.", "Ondas na costa e no mar."],
+    "changes": [
+      "Arco e armas em três níveis.",
+      "Bestiários e Biblioteca.",
+      "Cais em três níveis.",
+      "Ondas na costa e no mar."
+    ],
     "availability": "anterior",
-    "image": { "key": "galeria/forja", "alt": "Captura do jogo: a forja" }
+    "image": {
+      "key": "galeria/forja",
+      "alt": "Captura do jogo: a forja"
+    }
   },
   {
     "slug": "natacao-e-embarcacoes",
@@ -59,9 +131,16 @@
     "stage": "32H",
     "title": "Nadar, a galé e a nau",
     "summary": "As pessoas aprenderam a nadar e a vadear; a galé e a nau entraram no mar, e o Kraken passou a ameaçar a costa com a boca aberta no oceano.",
-    "changes": ["Natação de ponta a ponta.", "Galé e nau.", "Kraken na costa e no mar aberto."],
+    "changes": [
+      "Natação de ponta a ponta.",
+      "Galé e nau.",
+      "Kraken na costa e no mar aberto."
+    ],
     "availability": "anterior",
-    "image": { "key": "galeria/nau", "alt": "Captura do jogo: a nau no mar" }
+    "image": {
+      "key": "galeria/nau",
+      "alt": "Captura do jogo: a nau no mar"
+    }
   },
   {
     "slug": "som-e-mar",
@@ -69,9 +148,15 @@
     "stage": "32E",
     "title": "O som do mar e das criaturas",
     "summary": "O oceano, as tempestades e cada criatura ganharam som próprio, com uma mixagem que deixa o perigo ser ouvido antes de ser visto.",
-    "changes": ["Sons das criaturas, do mar e da tempestade.", "Mixagem da partida."],
+    "changes": [
+      "Sons das criaturas, do mar e da tempestade.",
+      "Mixagem da partida."
+    ],
     "availability": "anterior",
-    "image": { "key": "galeria/tempestade", "alt": "Captura do jogo: tempestade sobre a vila" }
+    "image": {
+      "key": "galeria/tempestade",
+      "alt": "Captura do jogo: tempestade sobre a vila"
+    }
   },
   {
     "slug": "ambiente-e-hub",
@@ -79,9 +164,16 @@
     "stage": "32C",
     "title": "Arte do ambiente e o menu inicial",
     "summary": "Oceano, costa, terreno, vegetação e luz foram refeitos; o menu inicial ganhou um porto noturno em camadas, com a galé e os tentáculos.",
-    "changes": ["Oceano, costa e terreno.", "Luz do dia, do entardecer, da noite e da tempestade.", "Menu inicial em camadas."],
+    "changes": [
+      "Oceano, costa e terreno.",
+      "Luz do dia, do entardecer, da noite e da tempestade.",
+      "Menu inicial em camadas."
+    ],
     "availability": "anterior",
-    "image": { "key": "galeria/entardecer", "alt": "Captura do jogo: a vila ao entardecer" }
+    "image": {
+      "key": "galeria/entardecer",
+      "alt": "Captura do jogo: a vila ao entardecer"
+    }
   },
   {
     "slug": "interface",
@@ -89,8 +181,14 @@
     "stage": "31",
     "title": "Uma interface que parece o mar",
     "summary": "A interface foi reformulada em tons de petróleo e ouro envelhecido, com o Bestiário em pergaminho e o minimapa em moldura de bússola.",
-    "changes": ["HUD e painéis reformulados.", "Bestiário com ilustrações a tinta."],
+    "changes": [
+      "HUD e painéis reformulados.",
+      "Bestiário com ilustrações a tinta."
+    ],
     "availability": "anterior",
-    "image": { "key": "galeria/hud-casa", "alt": "Captura do jogo: interface com uma casa selecionada" }
+    "image": {
+      "key": "galeria/hud-casa",
+      "alt": "Captura do jogo: interface com uma casa selecionada"
+    }
   }
 ]

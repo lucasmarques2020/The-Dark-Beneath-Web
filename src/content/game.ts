@@ -1,4 +1,6 @@
-// Conteúdo do jogo, extraído do projeto Godot (catálogos e documentação) em 2026-11-21, HEAD 2c9a38e.
+// Conteúdo do jogo, extraído do projeto Godot (catálogos e documentação) em 2026-11-21, HEAD 2c9a38e; atualizado em
+// 2026-12-13 até a Etapa 32M.46 (45d85d4: pesca, ciclones, Kraken nas travessias, armazém no nível máximo, Forja só
+// tecnologia).
 // Fontes: ResourceStock.DISPLAY_NAMES, BuildingLevels.CATALOG, cenas das construções (display_name), Dock (níveis
 // e requisitos), Unit.SKILL_NAMES, SageBooks.CATALOG, Manuscript (raridades), GameController (partida e perigo),
 // StormController, CreatureSpawner (modos do Kraken), GDD (visão). Sem valores de balanceamento detalhados: os números
@@ -6,7 +8,7 @@
 
 import type { Building, Resource, Ship } from "@/types/content";
 
-export const DATA_VERSION = "código 2c9a38e (Etapa 32M.4)";
+export const DATA_VERSION = "código 45d85d4 (Etapa 32M.46)";
 
 export const pitch = {
   title: "The Dark Beneath",
@@ -66,8 +68,8 @@ export const resources: Resource[] = [
     progression: "Recurso de fim de progressão: decide quando a vila se arma e quando constrói a nau.", status: "disponivel",
   },
   {
-    id: "food", name: "Comida", icon: "berries-bowl", origin: "Arbustos de frutos, plantações e a caça da fauna das ilhas.",
-    use: "Gerar novos moradores nas casas.", how: "Colhida, plantada ou caçada; guardada no estoque.",
+    id: "food", name: "Comida", icon: "berries-bowl", origin: "Arbustos de frutos, plantações, a caça da fauna das ilhas e a pesca (na margem e de barco).",
+    use: "Gerar novos moradores nas casas.", how: "Colhida, plantada, caçada ou pescada; guardada no estoque.",
     progression: "Controla o crescimento da população.", status: "disponivel",
   },
   {
@@ -90,12 +92,12 @@ export const resources: Resource[] = [
 export const buildings: Building[] = [
   { id: "hq", image: "galeria/sede", name: "Sede dos Sobreviventes", icon: "sede", category: "Habitação", role: "Coração da vila: abriga e recruta.", levels: "3 níveis (básico, reforçado, avançado)", importance: "Define a capacidade inicial da vila e acelera o recrutamento ao evoluir.", status: "disponivel" },
   { id: "house", image: "galeria/vila-perto", name: "Casa", icon: "family-house", category: "Habitação", role: "Gera moradores com comida e abriga a população.", levels: "3 níveis", importance: "Cada nível aumenta o abrigo e a capacidade.", status: "disponivel", note: "Um novo modelo profissional está sendo avaliado; ainda não integrado." },
-  { id: "warehouse", image: "galeria/armazem", name: "Armazém", icon: "warehouse", category: "Armazenamento", role: "Guarda recursos sem estragar e recebe as entregas.", levels: "3 níveis", importance: "Encurta o caminho entre a coleta e o estoque.", status: "disponivel", note: "Um novo modelo profissional aguarda aprovação; ainda não integrado." },
+  { id: "warehouse", image: "galeria/armazem", name: "Armazém", icon: "warehouse", category: "Armazenamento", role: "Guarda recursos sem estragar e recebe as entregas.", levels: "Já nasce no nível máximo", importance: "Encurta o caminho entre a coleta e o estoque; com a estrutura e o abrigo do nível 3 desde o início.", status: "disponivel" },
   { id: "farm", name: "Plantação", icon: "plantacao", category: "Produção", role: "Campo que dá comida a quem o cultiva.", levels: "3 níveis", importance: "Comida previsível, sem depender da mata.", status: "disponivel" },
-  { id: "forge", image: "galeria/forja", name: "Forja", icon: "anvil", category: "Produção", role: "Fabrica e melhora armas: lança, arpão e arco.", levels: "3 níveis", importance: "Arma a vila; o nível 3 libera as armas mais fortes.", status: "disponivel" },
+  { id: "forge", image: "galeria/forja", name: "Forja", icon: "anvil", category: "Produção", role: "Pesquisa a tecnologia das armas: lança, arpão e arco (a arma de cada pessoa se troca nos comandos dela).", levels: "3 níveis", importance: "O nível da Forja limita até onde cada arma pode melhorar.", status: "disponivel" },
   { id: "library", image: "galeria/biblioteca", name: "Biblioteca", icon: "biblioteca", category: "Conhecimento", role: "Guarda os Bestiários recuperados; o acervo é da vila, não do prédio.", levels: "Nível único", importance: "Transforma o que foi encontrado em conhecimento registrado.", status: "disponivel", note: "Evolução em três níveis planejada." },
   { id: "dock", image: "galeria/cais", name: "Cais", icon: "wooden-pier", category: "Infraestrutura naval", role: "Constrói e lança as embarcações.", levels: "3 níveis (o cais cresce mar adentro)", importance: "O nível 2 libera a galé; o nível 3, a nau.", status: "disponivel" },
-  { id: "tower", name: "Torre de vigia", icon: "watchtower", category: "Defesa", role: "Ataca sozinha o que chega perto; quem está dentro também luta.", levels: "3 níveis", importance: "Defesa da costa e abrigo; cada nível amplia alcance e visão.", status: "disponivel", note: "Mirar os tentáculos expostos do Kraken: implementado depois da 32M.1, aguardando avaliação." },
+  { id: "tower", name: "Torre de vigia", icon: "watchtower", category: "Defesa", role: "Ataca sozinha o que chega perto; quem está dentro também luta.", levels: "3 níveis", importance: "Defesa da costa e abrigo; cada nível amplia alcance e visão.", status: "disponivel", note: "Também mira os tentáculos expostos do Kraken." },
   { id: "wall", name: "Muralha", icon: "stone-wall", category: "Defesa", role: "Barra as criaturas de terra.", levels: "3 níveis", importance: "Dá forma à defesa; qualquer trecho pode virar portão.", status: "disponivel" },
   { id: "gate", name: "Portão", icon: "gate", category: "Defesa", role: "Deixa as pessoas passarem e barra as criaturas.", levels: "3 níveis", importance: "As criaturas de terra atacam o portão para entrar.", status: "disponivel" },
 ];
@@ -137,9 +139,12 @@ export const exploration = [
   { title: "Ilhas diferentes", text: "A ilha inicial e ilhas com relevo, praias, falésias e mata tropical, além de ilhotas.", status: "disponivel" as const },
   { title: "Névoa de guerra", text: "O que ninguém viu continua escondido. Explorar revela a costa, os recursos e as ameaças.", status: "disponivel" as const },
   { title: "Descobertas", text: "Manuscritos, Bestiários e livros de sábio em ilhas distantes, alguns guardados.", status: "disponivel" as const },
-  { title: "Naufrágios", text: "Cascos abandonados nas praias e nos recifes; perto de algumas descobertas, os restos de uma embarcação antiga.", status: "implementado" as const },
+  { title: "Naufrágios", text: "Cascos abandonados nas praias e nos recifes; perto de algumas descobertas, os restos de uma embarcação antiga.", status: "disponivel" as const },
   { title: "Perigos do mar", text: "Recifes, correntes perigosas, redemoinhos, zonas mais fundas e o que nada nelas.", status: "disponivel" as const },
   { title: "Natação", text: "Quem cai na água nada; longe da costa, o mar aberto é outro mundo.", status: "disponivel" as const },
+  { title: "Pesca", text: "Perto da água, as pessoas pescam com vara e levam os peixes ao armazém; o barco sai para pescar no mar, volta e a tripulação descarrega, em ciclo.", status: "disponivel" as const },
+  { title: "Ciclones", text: "Nas tempestades fortes, um ciclone pode cruzar a ilha: arranca árvores, pessoas e construções, abre redemoinhos no mar e deixa o chão rachado.", status: "disponivel" as const },
+  { title: "O Kraken nas travessias", text: "O Kraken caça longe das ilhas: quem atravessa o mar, ou se mete em briga com outro monstro, pode chamar a atenção dele.", status: "disponivel" as const },
   { title: "Minimapa", text: "Mapa com três leituras da névoa e as ameaças conhecidas. Uma falha de atualização está em investigação.", status: "em-desenvolvimento" as const },
 ];
 

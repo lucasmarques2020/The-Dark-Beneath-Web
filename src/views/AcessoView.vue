@@ -9,6 +9,8 @@ import { WHATSAPP_URL } from "@/content/site";
 
 const MIN_MOTIVO = 40;
 const nome = ref("");
+// Pedido da pessoa (2026-12-13): o e-mail da conta Google para liberar a pasta do Drive com o jogo.
+const email = ref("");
 const motivo = ref("");
 const kraken = ref("");
 const funcao = ref("");
@@ -34,7 +36,7 @@ async function enviar() {
   enviando.value = true;
   try {
     const corpo = new URLSearchParams({
-      "form-name": "candidatura", "bot-field": "", nome: nome.value.trim(), motivo: motivo.value.trim(), kraken: kraken.value,
+      "form-name": "candidatura", "bot-field": "", nome: nome.value.trim(), email: email.value.trim(), motivo: motivo.value.trim(), kraken: kraken.value,
       funcao: funcao.value, bugs: bugs.value ? "sim" : "não", devorado: devorado.value ? "sim" : "não",
     });
     const resposta = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo.toString() });
@@ -63,6 +65,10 @@ async function enviar() {
 
           <label class="rotulo" for="nome">Nome ou apelido</label>
           <input id="nome" v-model="nome" class="campo" autocomplete="nickname" required maxlength="60" />
+
+          <label class="rotulo" for="email">E-mail (conta Google) para receber o acesso</label>
+          <input id="email" v-model="email" class="campo" type="email" autocomplete="email" required maxlength="120" aria-describedby="email-dica" />
+          <p id="email-dica" class="muted dica">É por ele que o capitão libera a pasta do jogo no Google Drive. Use o e-mail da sua conta Google.</p>
 
           <label class="rotulo" for="motivo">Por que você merece jogar The Dark Beneath?</label>
           <textarea id="motivo" v-model="motivo" class="campo" rows="5" required :minlength="MIN_MOTIVO" maxlength="1500" aria-describedby="motivo-dica" />
