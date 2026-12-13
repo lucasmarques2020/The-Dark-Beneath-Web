@@ -2,10 +2,10 @@
   "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
   "atual": "32m46",
   "desenvolvimento": {
-    "head": "45d85d4",
-    "etapa": "32M.46",
+    "head": "ac74e64",
+    "etapa": "32M.47",
     "data": "2026-12-13",
-    "nota": "Código mais recente: é o mesmo do build de teste 32M.46."
+    "nota": "Código mais recente, ainda sem build: população pelas casas, plantação rápida, ciclone mais cruel e barra de cima nova."
   },
   "versoes": [
     {

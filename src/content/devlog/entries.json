@@ -1,5 +1,23 @@
 [
   {
+    "slug": "vila-e-ciclone",
+    "date": "2026-12-13",
+    "stage": "32M.47",
+    "title": "Casas que contam gente e um ciclone mais cruel",
+    "summary": "O limite de pessoas passou a vir das casas: cinco no começo e mais cinco por casa, até cem. As plantações ficaram rápidas, o ciclone ficou maior e mais destrutivo, e a barra de cima foi reorganizada.",
+    "changes": [
+      "População: limite de 5, mais 5 por casa, até 100; casas sem nível.",
+      "Plantação: obra mais curta, cultivo rápido e colheita automática por quem a construiu.",
+      "Ciclone mais alto e visível, iluminado pelos raios, mais lento e mais destrutivo.",
+      "Barra de cima: contagem até a noite, tempo de partida, perigo com nome (Calmaria a Abismo) e acessos agrupados."
+    ],
+    "availability": "desenvolvimento",
+    "image": {
+      "key": "galeria/vila-construcoes",
+      "alt": "Vila com construções na ilha"
+    }
+  },
+  {
     "slug": "pesca-e-vila",
     "date": "2026-12-13",
     "stage": "32M.46",
