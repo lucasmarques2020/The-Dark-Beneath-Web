@@ -1,5 +1,23 @@
 [
   {
+    "slug": "arauto-voa",
+    "date": "2026-12-13",
+    "stage": "32M.48",
+    "title": "O Arauto alça voo",
+    "summary": "O Arauto dos Abismos ganhou o dobro de detalhe, rugidos que fazem tudo tremer e, às vezes, alça voo e cai sobre a vila. O Kraken ficou mais violento, os animais foram refeitos e a água das enseadas ganhou fundo de coral e areia.",
+    "changes": [
+      "Arauto: modelo e texturas com o dobro de detalhe, asas de couro rasgadas, voo sobre as pessoas e rugido que estremece tudo.",
+      "Kraken: tentáculos com anéis, veias e muco; golpes mais fortes e mais frequentes.",
+      "Veados, javalis e caititus com anatomia e pelagem novas.",
+      "Água das enseadas com bancos de areia, coral e marola; o cais mais alto serve de abrigo na torre."
+    ],
+    "availability": "publicada",
+    "image": {
+      "key": "bestiario/abyss_herald",
+      "alt": "Ilustração a tinta do Arauto dos Abismos, do Bestiário do jogo"
+    }
+  },
+  {
     "slug": "vila-e-ciclone",
     "date": "2026-12-13",
     "stage": "32M.47",
@@ -11,7 +29,7 @@
       "Ciclone mais alto e visível, iluminado pelos raios, mais lento e mais destrutivo.",
       "Barra de cima: contagem até a noite, tempo de partida, perigo com nome (Calmaria a Abismo) e acessos agrupados."
     ],
-    "availability": "desenvolvimento",
+    "availability": "publicada",
     "image": {
       "key": "galeria/vila-construcoes",
       "alt": "Vila com construções na ilha"
@@ -29,7 +47,7 @@
       "Partida nova com 200 de cada recurso; o armazém já nasce no nível máximo.",
       "Cartão de várias pessoas mais claro e os sons de obra e de coleta de antes de volta."
     ],
-    "availability": "publicada",
+    "availability": "anterior",
     "image": {
       "key": "galeria/cais",
       "alt": "Cais da vila com embarcações no mar"
@@ -48,7 +66,7 @@
       "Pessoas com pele mais realista, costuras e sombra nas dobras da roupa.",
       "Crateras e rachaduras no chão depois de raios, ciclones e dos passos do Arauto."
     ],
-    "availability": "publicada",
+    "availability": "anterior",
     "image": {
       "key": "bestiario/abyss_herald",
       "alt": "Ilustração a tinta do Arauto dos Abismos, do Bestiário do jogo"
@@ -66,7 +84,7 @@
       "Água sem o pixelado da costa; construções, árvores e barcos saem de cena com desabamento, queda ou naufrágio, não somem de uma vez.",
       "Sons das criaturas refeitos a partir de gravações livres (CC0)."
     ],
-    "availability": "publicada",
+    "availability": "anterior",
     "image": {
       "key": "galeria/tempestade",
       "alt": "A vila sob uma tempestade, com chuva e mar agitado"

@@ -8,7 +8,7 @@
 
 import type { Building, Resource, Ship } from "@/types/content";
 
-export const DATA_VERSION = "código 45d85d4 (Etapa 32M.46)";
+export const DATA_VERSION = "código 88ac724 (Etapa 32M.48)";
 
 export const pitch = {
   title: "The Dark Beneath",
@@ -91,9 +91,9 @@ export const resources: Resource[] = [
 
 export const buildings: Building[] = [
   { id: "hq", image: "galeria/sede", name: "Sede dos Sobreviventes", icon: "sede", category: "Habitação", role: "Coração da vila: abriga e recruta.", levels: "3 níveis (básico, reforçado, avançado)", importance: "Define a capacidade inicial da vila e acelera o recrutamento ao evoluir.", status: "disponivel" },
-  { id: "house", image: "galeria/vila-perto", name: "Casa", icon: "family-house", category: "Habitação", role: "Aumenta o limite da população e abriga os moradores.", levels: "Já nasce no nível máximo", importance: "Cada casa soma 5 ao limite de pessoas (5 no início, até 100).", status: "implementado" },
+  { id: "house", image: "galeria/vila-perto", name: "Casa", icon: "family-house", category: "Habitação", role: "Aumenta o limite da população e abriga os moradores.", levels: "Já nasce no nível máximo", importance: "Cada casa soma 5 ao limite de pessoas (5 no início, até 100).", status: "disponivel" },
   { id: "warehouse", image: "galeria/armazem", name: "Armazém", icon: "warehouse", category: "Armazenamento", role: "Guarda recursos sem estragar e recebe as entregas.", levels: "Já nasce no nível máximo", importance: "Encurta o caminho entre a coleta e o estoque; com a estrutura e o abrigo do nível 3 desde o início.", status: "disponivel" },
-  { id: "farm", name: "Plantação", icon: "plantacao", category: "Produção", role: "Campo que dá comida a quem o cultiva.", levels: "3 níveis", importance: "Comida previsível, sem depender da mata.", status: "disponivel", note: "Colheita mais rápida e automática no código mais recente (32M.47, ainda sem build)." },
+  { id: "farm", name: "Plantação", icon: "plantacao", category: "Produção", role: "Campo que dá comida a quem o cultiva.", levels: "3 níveis", importance: "Comida previsível, sem depender da mata.", status: "disponivel", note: "Colheita rápida; quem constrói a plantação já começa a colher." },
   { id: "forge", image: "galeria/forja", name: "Forja", icon: "anvil", category: "Produção", role: "Pesquisa a tecnologia das armas: lança, arpão e arco (a arma de cada pessoa se troca nos comandos dela).", levels: "3 níveis", importance: "O nível da Forja limita até onde cada arma pode melhorar.", status: "disponivel" },
   { id: "library", image: "galeria/biblioteca", name: "Biblioteca", icon: "biblioteca", category: "Conhecimento", role: "Guarda os Bestiários recuperados; o acervo é da vila, não do prédio.", levels: "Nível único", importance: "Transforma o que foi encontrado em conhecimento registrado.", status: "disponivel", note: "Evolução em três níveis planejada." },
   { id: "dock", image: "galeria/cais", name: "Cais", icon: "wooden-pier", category: "Infraestrutura naval", role: "Constrói e lança as embarcações.", levels: "3 níveis (o cais cresce mar adentro)", importance: "O nível 2 libera a galé; o nível 3, a nau.", status: "disponivel" },

@@ -31,7 +31,7 @@ O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`,
 
 | Situação | Significado |
 |---|---|
-| `disponivel` | Está no build de teste mais recente distribuído no acesso antecipado (build-04, Etapa 32M.46) |
+| `disponivel` | Está no build de teste mais recente distribuído no acesso antecipado (build-05, Etapa 32M.48) |
 | `implementado` | Está no código mais recente, ainda sem build |
 | `em-desenvolvimento` | Em trabalho; pode mudar (ex.: correção do minimapa) |
 | `planejado` | Previsto no design, não implementado (ex.: campanha e legado, Biblioteca em três níveis) |

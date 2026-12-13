@@ -1,13 +1,60 @@
 {
   "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
-  "atual": "32m46",
+  "atual": "32m48",
   "desenvolvimento": {
-    "head": "ac74e64",
-    "etapa": "32M.47",
+    "head": "88ac724",
+    "etapa": "32M.48",
     "data": "2026-12-13",
-    "nota": "Código mais recente, ainda sem build: população pelas casas, plantação rápida, ciclone mais cruel e barra de cima nova."
+    "nota": "Código mais recente: é o mesmo do build de teste 32M.48 (build-05)."
   },
   "versoes": [
+    {
+      "id": "32m48",
+      "nome": "Teste interno 32M.48 (build-05)",
+      "etapa": "32M.48",
+      "head": "88ac724",
+      "data": "2026-12-13",
+      "canal": "acesso-antecipado-privado",
+      "status": "aguardando-liberacao",
+      "resumo": "Arauto dos Abismos com o dobro de detalhe e voo sobre a vila, Kraken mais violento, animais refeitos, água das enseadas nova, população pelas casas e barra de cima nova.",
+      "mudancas": [
+        "Arauto: modelo e texturas com o dobro de detalhe, voo sobre as pessoas e rugido que estremece tudo.",
+        "Kraken com tentáculos novos e golpes mais fortes e frequentes.",
+        "Veados, javalis e caititus com anatomia e pelagem novas; água das enseadas com bancos, coral e marola.",
+        "População: 5 mais 5 por casa, até 100; plantação rápida; ciclone mais cruel; cais 3 mais alto com abrigo na torre.",
+        "Barra de cima com o tempo até a noite, o tempo de partida e o perigo com nome."
+      ],
+      "requisitos": [
+        "Linux x86_64 (AppImage), Windows x64 (.zip) ou macOS universal (.zip).",
+        "Requisitos mínimos e recomendados ainda em avaliação."
+      ],
+      "pacotes": [
+        {
+          "plataforma": "linux-x64",
+          "formato": "AppImage",
+          "arquivo": "TheDarkBeneath-linux-x86_64-88ac724-32m48-test.AppImage",
+          "tamanho_bytes": 349092344,
+          "sha256": "1d6bf20a2838482034ed20caba6733855daf91c5e24bd6365e07ea8ca88a06c9",
+          "publicado": false
+        },
+        {
+          "plataforma": "windows-x64",
+          "formato": "ZIP",
+          "arquivo": "TheDarkBeneath-windows-x86_64-88ac724-32m48-test.zip",
+          "tamanho_bytes": 357122194,
+          "sha256": "6c7be6f0f06f57f28836bec0623a03acf99c7608c39aca79a2121d1d254b5d37",
+          "publicado": false
+        },
+        {
+          "plataforma": "macos",
+          "formato": "ZIP",
+          "arquivo": "TheDarkBeneath-macos-universal-88ac724-32m48-test.zip",
+          "tamanho_bytes": 379849169,
+          "sha256": "84fd59fc8806800dbadeb7e799dd85f9f323f312a648cf5202a1218599d92737",
+          "publicado": false
+        }
+      ]
+    },
     {
       "id": "32m46",
       "nome": "Teste interno 32M.46 (build-04)",
