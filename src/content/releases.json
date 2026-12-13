@@ -2,10 +2,10 @@
   "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
   "atual": "32m48",
   "desenvolvimento": {
-    "head": "88ac724",
-    "etapa": "32M.48",
+    "head": "709d3da",
+    "etapa": "32M.49",
     "data": "2026-12-13",
-    "nota": "Código mais recente: é o mesmo do build de teste 32M.48 (build-05)."
+    "nota": "Código mais recente: build-05 (32M.48) mais a correção da janela que encolhia ao entrar na partida; ainda sem build novo."
   },
   "versoes": [
     {
