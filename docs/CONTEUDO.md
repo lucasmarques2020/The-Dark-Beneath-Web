@@ -3,7 +3,7 @@
 ## Fonte da verdade
 
 O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`, e atualizado em 2026-12-13 até a Etapa
-32M.46 (`45d85d4`). Daqui em diante, cada etapa do jogo atualiza o site junto (README do jogo, diário, `releases.json` e
+32M.50 (`74fdbb7`). Daqui em diante, cada etapa do jogo atualiza o site junto (README do jogo, diário, `releases.json` e
 `game.ts`):
 
 | Conteúdo | Origem no jogo |
@@ -31,7 +31,7 @@ O conteúdo foi extraído do projeto do jogo em 2026-11-21, no commit `2c9a38e`,
 
 | Situação | Significado |
 |---|---|
-| `disponivel` | Está no build de teste mais recente distribuído no acesso antecipado (build-05, Etapa 32M.48) |
+| `disponivel` | Está no build de teste mais recente distribuído no acesso antecipado (build-06, Etapa 32M.50) |
 | `implementado` | Está no código mais recente, ainda sem build |
 | `em-desenvolvimento` | Em trabalho; pode mudar (ex.: correção do minimapa) |
 | `planejado` | Previsto no design, não implementado (ex.: campanha e legado, Biblioteca em três níveis) |
@@ -44,12 +44,12 @@ e arpões contra os braços do Kraken, corpo do Kraken com esqueleto) estão no 
 - que o minimapa está corrigido;
 - que os novos modelos da Casa e do Armazém estão integrados;
 - requisitos mínimos;
-- que as versões para Windows ou macOS foram testadas (existem no build-04, sem validação em máquina real).
+- que as versões para Windows ou macOS foram testadas (existem no build-06, sem validação em máquina real).
 
 ## Regras editoriais
 
-- **Bestiário:** só "Comportamento" e "Origem" (textos do jogo). O "Ponto fraco" nunca é publicado. Três criaturas
-  aparecem só como silhueta.
+- **Bestiário:** só "Comportamento" e "Origem" (textos do jogo). O "Ponto fraco" nunca é publicado. Duas criaturas
+  aparecem só como silhueta (o Arauto foi revelado na 32M.50).
 - **Balanceamento:** números só onde ajudam (tripulação), marcados com a versão (`DATA_VERSION`).
 - **História:** o canônico são os registros do Bestiário e a visão do GDD. O que está em aberto fica numa seção
   "Ainda não canônico".

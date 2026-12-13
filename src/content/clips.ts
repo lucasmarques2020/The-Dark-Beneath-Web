@@ -1,5 +1,7 @@
 // Clipes do jogo em movimento (WEB.1.1): gravados do código ATUAL no workspace isolado (Movie Maker da Godot, 30 qps,
 // scripts/capture/), MP4 H.264 sem áudio. São do desenvolvimento (2c9a38e, etapa 32M.4), não da versão para download.
+// 2026-12-13 (32M.50): o clipe "evolucao" saiu da lista (mostrava a casa subindo de nível; desde a 32M.47 as casas não
+// têm nível). O arquivo continua em public/videos até ser regravado.
 import type { DevStatus } from "@/types/content";
 
 export interface Clip {
@@ -17,7 +19,6 @@ export const clips: Clip[] = [
   { id: "coleta", title: "Coleta de recursos", text: "Madeira e pedra cortadas, carregadas nas costas e levadas até o armazém.", status: "disponivel", speed: "tempo acelerado 2×" },
   { id: "habilidade", title: "Habilidades sobem com a prática", text: "Coletando, cada pessoa ganha prática; ao subir de nível, aparece o ▲ sobre ela.", status: "disponivel" },
   { id: "kraken", title: "O Kraken", text: "Na tempestade, os braços emergem em volta de quem está no mar.", status: "disponivel" },
-  { id: "evolucao", title: "Evolução de construções", text: "A casa sobe de nível dentro do andaime da reforma, com mais abrigo e capacidade.", status: "disponivel", speed: "tempo acelerado 2,5×" },
   { id: "aprender", title: "Aprendendo uma habilidade", text: "No armazém, com o Tratado no acervo, alguém estuda e aprende Construção naval.", status: "disponivel", speed: "estudo encurtado para caber no clipe" },
   { id: "barcos", title: "Navegação", text: "Barco e galé saindo do cais para as outras ilhas.", status: "disponivel" },
   { id: "tempestade", title: "Tempestade", text: "Chuva, vento e relâmpagos: a luz muda e o mar fica mais perigoso.", status: "disponivel" },

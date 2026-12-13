@@ -1,13 +1,59 @@
 {
   "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
-  "atual": "32m48",
+  "atual": "32m50",
   "desenvolvimento": {
-    "head": "709d3da",
-    "etapa": "32M.49",
+    "head": "74fdbb7",
+    "etapa": "32M.50",
     "data": "2026-12-13",
-    "nota": "Código mais recente: build-05 (32M.48) mais a correção da janela que encolhia ao entrar na partida; ainda sem build novo."
+    "nota": "Código mais recente: é o mesmo do build de teste 32M.50 (build-06)."
   },
   "versoes": [
+    {
+      "id": "32m50",
+      "nome": "Teste interno 32M.50 (build-06)",
+      "etapa": "32M.50",
+      "head": "74fdbb7",
+      "data": "2026-12-13",
+      "canal": "acesso-antecipado-privado",
+      "status": "aguardando-liberacao",
+      "resumo": "Barra de comando nova, população a partir de 1/5, entrega no armazém pelo clique e o ícone do jogo.",
+      "mudancas": [
+        "Barra de cima refeita: faixa de ferro e latão, coroa do dia com a mata, caixas por recurso e o ganho por hora.",
+        "População começa em 1/5; cada casa soma 5, até 100.",
+        "Ordem num armazém com carga: a pessoa vai e entrega.",
+        "Ícone do jogo com o logo (arquivo, janela, Windows e macOS); a janela não encolhe mais ao começar a partida."
+      ],
+      "requisitos": [
+        "Linux x86_64 (AppImage), Windows x64 (.zip) ou macOS universal (.zip).",
+        "Requisitos mínimos e recomendados ainda em avaliação."
+      ],
+      "pacotes": [
+        {
+          "plataforma": "linux-x64",
+          "formato": "AppImage",
+          "arquivo": "TheDarkBeneath-linux-x86_64-74fdbb7-32m50-test.AppImage",
+          "tamanho_bytes": 349645304,
+          "sha256": "76d13bacedff25d987f78316bc196b212624bdc616d2af3b301715c686864090",
+          "publicado": false
+        },
+        {
+          "plataforma": "windows-x64",
+          "formato": "ZIP",
+          "arquivo": "TheDarkBeneath-windows-x86_64-74fdbb7-32m50-test.zip",
+          "tamanho_bytes": 357451578,
+          "sha256": "f846c29b6e038ea6380e676dcca3096f1b1e4ac3b3fb631e6d1aac1bc1cedeec",
+          "publicado": false
+        },
+        {
+          "plataforma": "macos",
+          "formato": "ZIP",
+          "arquivo": "TheDarkBeneath-macos-universal-74fdbb7-32m50-test.zip",
+          "tamanho_bytes": 381539454,
+          "sha256": "5e6bd0a042cf8eb7a9f8db0a3c6eb31474eed8901494da7da6c146ab4e1b4ea0",
+          "publicado": false
+        }
+      ]
+    },
     {
       "id": "32m48",
       "nome": "Teste interno 32M.48 (build-05)",

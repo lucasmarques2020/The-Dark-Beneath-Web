@@ -8,7 +8,7 @@ const ATUAL = "Código atual · etapa 32M.4";
 export const gallery: GalleryItem[] = [
   { key: "galeria/menu", title: "Menu inicial", caption: "O HUB: o porto na tempestade, o logo e o menu.", stage: ATUAL, kind: "captura" },
   { key: "galeria/vila", title: "A vila", caption: "Sede, casas, armazém, cais e o mar da baía.", stage: ATUAL, kind: "captura" },
-  { key: "galeria/vila-hud", title: "A vila com a interface", caption: "Recursos, relógio do dia, perigo e o minimapa.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/vila-hud", title: "A vila com a interface", caption: "Recursos, relógio do dia, perigo e o minimapa (interface da etapa 32M.4).", stage: ATUAL, kind: "captura" },
   { key: "galeria/vila-perto", title: "De perto", caption: "Casas e moradores trabalhando.", stage: ATUAL, kind: "captura" },
   { key: "galeria/vila-construcoes", title: "Construções", caption: "A vila vista do mar para a mata.", stage: ATUAL, kind: "captura" },
   { key: "galeria/biblioteca", title: "Biblioteca", caption: "A Biblioteca, onde ficam os Bestiários recuperados.", stage: ATUAL, kind: "captura" },
@@ -25,7 +25,8 @@ export const gallery: GalleryItem[] = [
   { key: "galeria/kraken-bracos", title: "Os braços", caption: "O Kraken cerca uma galé.", stage: ATUAL, kind: "captura" },
   { key: "galeria/kraken-hud", title: "Ataque na tempestade", caption: "Com a interface: alerta e minimapa em vermelho.", stage: ATUAL, kind: "captura" },
   { key: "galeria/hud-pessoa", title: "Uma pessoa selecionada", caption: "Vida, energia, carga, tarefa e o que ela pode construir.", stage: ATUAL, kind: "captura" },
-  { key: "galeria/hud-casa", title: "Uma casa nível 3", caption: "O painel da construção selecionada.", stage: ATUAL, kind: "captura" },
+  { key: "galeria/hud-casa", title: "Uma casa selecionada", caption: "O painel da construção selecionada (interface da etapa 32M.4; hoje as casas não têm nível e a barra de cima é outra).", stage: ATUAL, kind: "captura" },
   { key: "bestiario/kraken", title: "Kraken (Bestiário)", caption: "Ilustração a tinta do Bestiário. Derivada de “Thal'Zuur”, Brian Trepanier (CC BY 4.0).", stage: "Bestiário do jogo", kind: "ilustracao" },
+  { key: "bestiario/abyss_herald", title: "Arauto dos abismos (Bestiário)", caption: "Ilustração a tinta do Bestiário.", stage: "Bestiário do jogo", kind: "ilustracao" },
   { key: "bestiario/coral_colossus", title: "Colosso de coral (Bestiário)", caption: "Ilustração a tinta do Bestiário.", stage: "Bestiário do jogo", kind: "ilustracao" },
 ];

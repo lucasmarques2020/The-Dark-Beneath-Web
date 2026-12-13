@@ -1,6 +1,6 @@
 // Conteúdo do jogo, extraído do projeto Godot (catálogos e documentação) em 2026-11-21, HEAD 2c9a38e; atualizado em
-// 2026-12-13 até a Etapa 32M.46 (45d85d4: pesca, ciclones, Kraken nas travessias, armazém no nível máximo, Forja só
-// tecnologia).
+// 2026-12-13 até a Etapa 32M.50 (74fdbb7: população 1/5 desde o começo, casas e armazém sem nível, cais alto com
+// abrigo, Arauto que voa, barra de cima nova, entregar no armazém pelo clique).
 // Fontes: ResourceStock.DISPLAY_NAMES, BuildingLevels.CATALOG, cenas das construções (display_name), Dock (níveis
 // e requisitos), Unit.SKILL_NAMES, SageBooks.CATALOG, Manuscript (raridades), GameController (partida e perigo),
 // StormController, CreatureSpawner (modos do Kraken), GDD (visão). Sem valores de balanceamento detalhados: os números
@@ -8,7 +8,7 @@
 
 import type { Building, Resource, Ship } from "@/types/content";
 
-export const DATA_VERSION = "código 88ac724 (Etapa 32M.48)";
+export const DATA_VERSION = "código 74fdbb7 (Etapa 32M.50)";
 
 export const pitch = {
   title: "The Dark Beneath",
@@ -34,7 +34,7 @@ export const loop = [
   { title: "Estabelecer uma vila", text: "A partida começa numa ilha com um punhado de náufragos e a Sede dos Sobreviventes." },
   { title: "Coletar recursos", text: "Madeira, pedra, ferro e comida são recolhidos e levados a um local de armazenamento." },
   { title: "Construir", text: "Casas, armazéns, forja, plantações, cais, torres, muralhas e portões, cada um com sua obra." },
-  { title: "Evoluir a população", text: "As casas geram novos moradores com comida; as construções sobem de nível." },
+  { title: "Evoluir a população", text: "A Sede recruta novos moradores com comida; cada casa aumenta o limite da vila (5 no início, até 100); várias construções sobem de nível." },
   { title: "Aprender conhecimentos", text: "Habilidades melhoram com a prática; livros de sábio ensinam habilidades novas." },
   { title: "Construir embarcações", text: "Do barco à galé e à nau, conforme o nível do cais e o que a vila sabe." },
   { title: "Explorar novas ilhas", text: "Mundos gerados por semente: outras ilhas, outros perigos, outros achados." },
@@ -73,8 +73,8 @@ export const resources: Resource[] = [
     progression: "Controla o crescimento da população.", status: "disponivel",
   },
   {
-    id: "people", name: "População", icon: "meeple-group", origin: "Os náufragos do início e os moradores gerados pelas casas.",
-    use: "Toda a mão de obra: coleta, obra, navegação, combate.", how: "Casas geram moradores com comida, até a capacidade da vila.",
+    id: "people", name: "População", icon: "meeple-group", origin: "Os náufragos do início e os moradores recrutados na Sede.",
+    use: "Toda a mão de obra: coleta, obra, navegação, combate.", how: "A Sede recruta com comida, até o limite: 5 desde o começo, mais 5 por casa, até 100 (o contador mostra, por exemplo, 1/5).",
     progression: "Cada pessoa acumula prática e aprende; perder alguém experiente custa caro.", status: "disponivel",
   },
   {
@@ -90,13 +90,13 @@ export const resources: Resource[] = [
 ];
 
 export const buildings: Building[] = [
-  { id: "hq", image: "galeria/sede", name: "Sede dos Sobreviventes", icon: "sede", category: "Habitação", role: "Coração da vila: abriga e recruta.", levels: "3 níveis (básico, reforçado, avançado)", importance: "Define a capacidade inicial da vila e acelera o recrutamento ao evoluir.", status: "disponivel" },
+  { id: "hq", image: "galeria/sede", name: "Sede dos Sobreviventes", icon: "sede", category: "Habitação", role: "Coração da vila: abriga e recruta.", levels: "3 níveis (básico, reforçado, avançado)", importance: "Sem ela não há recrutamento; ao evoluir, recruta mais depressa e abriga mais gente.", status: "disponivel" },
   { id: "house", image: "galeria/vila-perto", name: "Casa", icon: "family-house", category: "Habitação", role: "Aumenta o limite da população e abriga os moradores.", levels: "Já nasce no nível máximo", importance: "Cada casa soma 5 ao limite de pessoas (5 no início, até 100).", status: "disponivel" },
   { id: "warehouse", image: "galeria/armazem", name: "Armazém", icon: "warehouse", category: "Armazenamento", role: "Guarda recursos sem estragar e recebe as entregas.", levels: "Já nasce no nível máximo", importance: "Encurta o caminho entre a coleta e o estoque; com a estrutura e o abrigo do nível 3 desde o início.", status: "disponivel" },
   { id: "farm", name: "Plantação", icon: "plantacao", category: "Produção", role: "Campo que dá comida a quem o cultiva.", levels: "3 níveis", importance: "Comida previsível, sem depender da mata.", status: "disponivel", note: "Colheita rápida; quem constrói a plantação já começa a colher." },
   { id: "forge", image: "galeria/forja", name: "Forja", icon: "anvil", category: "Produção", role: "Pesquisa a tecnologia das armas: lança, arpão e arco (a arma de cada pessoa se troca nos comandos dela).", levels: "3 níveis", importance: "O nível da Forja limita até onde cada arma pode melhorar.", status: "disponivel" },
   { id: "library", image: "galeria/biblioteca", name: "Biblioteca", icon: "biblioteca", category: "Conhecimento", role: "Guarda os Bestiários recuperados; o acervo é da vila, não do prédio.", levels: "Nível único", importance: "Transforma o que foi encontrado em conhecimento registrado.", status: "disponivel", note: "Evolução em três níveis planejada." },
-  { id: "dock", image: "galeria/cais", name: "Cais", icon: "wooden-pier", category: "Infraestrutura naval", role: "Constrói e lança as embarcações.", levels: "3 níveis (o cais cresce mar adentro)", importance: "O nível 2 libera a galé; o nível 3, a nau.", status: "disponivel" },
+  { id: "dock", image: "galeria/cais", name: "Cais", icon: "wooden-pier", category: "Infraestrutura naval", role: "Constrói e lança as embarcações.", levels: "3 níveis (o cais cresce mar adentro)", importance: "O nível 2 libera a galé; o nível 3, a nau.", status: "disponivel", note: "No nível 3, o cais fica bem mais alto sobre a água e a torre dele abriga 6 pessoas nos ataques." },
   { id: "tower", name: "Torre de vigia", icon: "watchtower", category: "Defesa", role: "Ataca sozinha o que chega perto; quem está dentro também luta.", levels: "3 níveis", importance: "Defesa da costa e abrigo; cada nível amplia alcance e visão.", status: "disponivel", note: "Também mira os tentáculos expostos do Kraken." },
   { id: "wall", name: "Muralha", icon: "stone-wall", category: "Defesa", role: "Barra as criaturas de terra.", levels: "3 níveis", importance: "Dá forma à defesa; qualquer trecho pode virar portão.", status: "disponivel" },
   { id: "gate", name: "Portão", icon: "gate", category: "Defesa", role: "Deixa as pessoas passarem e barra as criaturas.", levels: "3 níveis", importance: "As criaturas de terra atacam o portão para entrar.", status: "disponivel" },
@@ -143,6 +143,7 @@ export const exploration = [
   { title: "Perigos do mar", text: "Recifes, correntes perigosas, redemoinhos, zonas mais fundas e o que nada nelas.", status: "disponivel" as const },
   { title: "Natação", text: "Quem cai na água nada; longe da costa, o mar aberto é outro mundo.", status: "disponivel" as const },
   { title: "Pesca", text: "Perto da água, as pessoas pescam com vara e levam os peixes ao armazém; o barco sai para pescar no mar, volta e a tripulação descarrega, em ciclo.", status: "disponivel" as const },
+  { title: "O Arauto dos abismos", text: "Quando o perigo passa da metade, um gigante pode subir à terra: prefere derrubar construções, ruge de tempos em tempos fazendo tudo tremer e, às vezes, salta sobre as pessoas, abrindo uma cratera onde cai.", status: "disponivel" as const },
   { title: "Ciclones", text: "Nas tempestades fortes, um ciclone pode cruzar a ilha: arranca árvores, pessoas e construções, abre redemoinhos no mar e deixa o chão rachado.", status: "disponivel" as const },
   { title: "O Kraken nas travessias", text: "O Kraken caça longe das ilhas: quem atravessa o mar, ou se mete em briga com outro monstro, pode chamar a atenção dele.", status: "disponivel" as const },
   { title: "Minimapa", text: "Mapa com três leituras da névoa e as ameaças conhecidas. Uma falha de atualização está em investigação.", status: "em-desenvolvimento" as const },

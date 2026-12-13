@@ -32,42 +32,46 @@ export const creatures: Creature[] = [
   },
   {
     id: "tide_widow", name: "Viúva das marés", habitat: "Costa", when: "Perto da água", knowledge: "revelada", image: "tide_widow",
-    behavior: "Fica imóvel perto da água até alguém passar. Então corre mais que uma pessoa e golpeia sem parar.",
+    behavior: "Fica imóvel perto da água até alguém passar. Então corre mais que uma pessoa e golpeia sem parar, mas foge se ferida.",
     lore: "As mulheres da costa contam que ela ainda espera quem foi pescar, e que confunde qualquer passo com o dele.",
   },
   {
     id: "titan_crab", name: "Caranguejo titânico", habitat: "Terra", when: "Ataques à vila", knowledge: "revelada", image: "titan_crab",
-    behavior: "Vai direto às muralhas e aos portões, como se soubesse o que protegem.",
+    behavior: "Vai direto às muralhas e aos portões, como se soubesse o que protegem. Uma pinça levanta e cai devagar: dá tempo de sair de baixo.",
     lore: "Era um caranguejo das rochas, até subir na noite em que o mar ferveu. Agora as rochas crescem nele.",
   },
   {
     id: "deep_spawn", name: "Cria das profundezas", habitat: "Terra", when: "Tempestades que cobrem a lua", knowledge: "revelada", image: "deep_spawn",
-    behavior: "Sai do mar quando a tempestade cobre a lua. Anda devagar, mas não desiste: derruba portas para chegar a quem se esconde.",
-    lore: "São os afogados que o mar não quis devolver inteiros. Algo dorme numa cidade no fundo e sonha com eles.",
+    behavior: "Sai do mar quando a tempestade cobre a lua. Anda devagar, mas não desiste: derruba portas para chegar a quem se esconde. Volta à água quando o céu clareia.",
+    lore: "São os afogados que o mar não quis devolver inteiros. Algo dorme numa cidade no fundo e sonha com eles; nas tempestades, o sonho os faz andar.",
   },
   {
     id: "abyssal", name: "Rondador abissal", habitat: "Mar aberto", when: "A qualquer hora, longe do raso", knowledge: "revelada", image: "abyssal",
     behavior: "Caça o que se move sobre a água: cascos e nadadores. Nunca sobe às águas rasas — onde a areia começa, ele desiste.",
-    lore: "Os velhos marinheiros dizem que nasceram quando o mar engoliu a primeira cidade dos homens.",
+    lore: "Os velhos marinheiros dizem que nasceram quando o mar engoliu a primeira cidade dos homens. Não são peixes: são o que restou dos afogados que esqueceram ter respirado ar.",
   },
   {
     id: "hull_swallower", name: "Engolidor de cascos", habitat: "Mar aberto", when: "Onde há embarcações", knowledge: "revelada", image: "hull_swallower",
-    behavior: "Só quer madeira e o que flutua. Acende a isca, abre a boca e espera o casco chegar.",
+    behavior: "Só quer madeira e o que flutua. Acende a isca, abre a boca e espera o casco chegar. A dentada é uma só, e leva tempo para a seguinte.",
     lore: "Os pescadores acham que a luz é um farol. É por isso que os restos de tantos barcos têm a proa voltada para ele.",
   },
   {
     id: "siren", name: "Sereia dos rochedos", habitat: "Costa", when: "À noite, nas pedras do mar", knowledge: "revelada", image: "siren",
     behavior: "Só canta à noite, deitada nas pedras do mar. Os homens que a escutam por tempo demais largam o que fazem e andam para a água.",
-    lore: "Dizem que o canto não tem palavras, mas cada um ouve o próprio nome.",
+    lore: "Dizem que o canto não tem palavras, mas cada um ouve o próprio nome. Quem é chamado a tempo, às vezes, acorda.",
   },
   {
     id: "giant_crab", name: "Caranguejo gigante", habitat: "Costa", when: "A qualquer hora, atrás de comida", knowledge: "revelada", image: "giant_crab", credit: CRAB_CREDIT,
-    behavior: "Sai da água a qualquer hora, atrás de comida. Ataca quem anda sozinho na praia.",
-    lore: "Não é cria do abismo. É um bicho das rochas que cresceu demais com o que as tempestades trazem do fundo.",
+    behavior: "Sai da água a qualquer hora, atrás de comida. Ataca quem anda sozinho na praia, mas desiste fácil: ferido, volta correndo para o mar.",
+    lore: "Não é cria do abismo. É um bicho das rochas que cresceu demais com o que as tempestades trazem do fundo — e ainda tem medo delas.",
   },
-  { id: "abyss_herald", name: "Arauto dos abismos", habitat: "Profundezas", when: "Registro incompleto", knowledge: "silhueta", image: "abyss_herald", behavior: "", lore: "" },
+  {
+    id: "abyss_herald", name: "Arauto dos abismos", habitat: "Terra", when: "Quando o perigo passa da metade; mais nas tempestades", knowledge: "revelada", image: "abyss_herald",
+    behavior: "Pisa em terra só nas tempestades mais tardias. Ergue os dois braços devagar e tudo o que está em volta sente o golpe. Quando vai embora, leva a tempestade junto.",
+    lore: "Não é ele que dorme no fundo. Ele é o que anuncia, e o anúncio é sempre o mesmo.",
+  },
   { id: "fosse_leviathan", name: "Leviatã das fossas", habitat: "Profundezas", when: "Registro incompleto", knowledge: "silhueta", image: "fosse_leviathan", behavior: "", lore: "" },
   { id: "guardian", name: "Guardião das marés", habitat: "Mar aberto", when: "Registro incompleto", knowledge: "silhueta", image: "guardian", behavior: "", lore: "" },
 ];
 
-export const featured = ["kraken", "trench_serpent", "coral_colossus", "drowned_wraith", "tide_widow", "titan_crab"];
+export const featured = ["kraken", "abyss_herald", "trench_serpent", "coral_colossus", "drowned_wraith", "tide_widow"];

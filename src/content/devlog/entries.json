@@ -1,5 +1,23 @@
 [
   {
+    "slug": "barra-nova-e-icone",
+    "date": "2026-12-13",
+    "stage": "32M.50",
+    "title": "Uma barra de comando nova e o rosto do jogo",
+    "summary": "A barra de cima foi refeita: uma faixa de ferro e latão com o ciclo do dia numa coroa no centro, cada recurso na sua caixa e quanto entrou na última hora. A vila começa mostrando 1/5 pessoas, clicar no armazém com carga entrega na hora e o jogo ganhou o próprio ícone.",
+    "changes": [
+      "Barra de cima nova: flâmulas nas pontas, coroa do dia com a mata em silhueta, ícones na cor de cada recurso e o ganho \"+N/h\" embaixo de cada um.",
+      "População: o limite de 5 vale desde o começo (1/5); cada casa soma mais 5, até 100.",
+      "Quem carrega recursos e recebe a ordem num armazém vai até ele e entrega.",
+      "Ícone do jogo com o logo, no arquivo e na janela; a janela não encolhe mais ao começar a partida."
+    ],
+    "availability": "publicada",
+    "image": {
+      "key": "marca/logo",
+      "alt": "Logo do The Dark Beneath"
+    }
+  },
+  {
     "slug": "arauto-voa",
     "date": "2026-12-13",
     "stage": "32M.48",
