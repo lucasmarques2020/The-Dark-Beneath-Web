@@ -4,7 +4,7 @@
 // commit f3e4cbb). "nado" e "kraken" continuam os da 32M.4: na regravação quem nada aparecia como manchas claras sob a
 // água e o ataque no mar aberto só como anéis (achados gráficos registrados no jogo).
 // 2026-12-13 (32M.50): o clipe "evolucao" saiu da lista (mostrava a casa subindo de nível; desde a 32M.47 as casas não
-// têm nível). O arquivo continua em public/videos até ser regravado.
+// têm nível); em 2026-12-14 o vídeo, a capa e a cena do roteiro de captura foram apagados (pedido da pessoa).
 import type { DevStatus } from "@/types/content";
 
 export interface Clip {

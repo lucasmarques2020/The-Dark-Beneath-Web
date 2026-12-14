@@ -26,7 +26,7 @@ var people: Array = []
 var buildings: Dictionary = {}
 var frame0 := 0
 
-const CLIPS := ["obra", "coleta", "habilidade", "aprender", "nado", "evolucao", "kraken", "barcos", "tempestade"]
+const CLIPS := ["obra", "coleta", "habilidade", "aprender", "nado", "kraken", "barcos", "tempestade"]
 
 
 func _ready() -> void:
@@ -260,7 +260,6 @@ func run() -> void:
 		"habilidade": await clip_coleta(true)
 		"aprender": await clip_aprender()
 		"nado": await clip_nado()
-		"evolucao": await clip_evolucao()
 		"kraken": await clip_kraken()
 		"barcos": await clip_barcos()
 		"tempestade": await clip_tempestade()
@@ -474,25 +473,6 @@ func clip_nado() -> void:
 		if i % 60 == 0:
 			print("NADO quadro ", i, " nadando=", swimmer.is_swimming(), " pos=", p)
 		await get_tree().process_frame
-	clip_end()
-
-
-func clip_evolucao() -> void:
-	await build_village(false)
-	var house: Node3D = buildings.house
-	for i in 4:
-		person(randf_range(-2, 2), randf_range(4, 8))
-	await physics(30)
-	house.start_level_upgrade()
-	for u in people:
-		u.build(house)
-	await at_time(300.0)
-	camera(house.global_position, 15.0, yaw_toward(-to_sea) - 25.0, 36.0)
-	hud(false)
-	Engine.time_scale = 2.5
-	await physics(45)
-	clip_start()
-	await frames(300)
 	clip_end()
 
 
