@@ -2,7 +2,7 @@
   "$comment": "Metadados PÚBLICOS das versões (docs/ATUALIZACAO_VERSOES.md). URLs de download NÃO entram aqui: ficam em variáveis de ambiente das Functions. 'publicado' só vira true quando o administrador configurar o link e autorizar a distribuição.",
   "atual": "32m50",
   "desenvolvimento": {
-    "head": "f3e4cbb",
+    "head": "4033abd",
     "etapa": "32M.51",
     "data": "2026-12-14",
     "nota": "Código mais recente: o build de teste 32M.50 (build-06) mais as correções da barra de cima vistas em tela (32M.51)."

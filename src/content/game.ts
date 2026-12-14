@@ -8,7 +8,7 @@
 
 import type { Building, Resource, Ship } from "@/types/content";
 
-export const DATA_VERSION = "código f3e4cbb (Etapa 32M.51)";
+export const DATA_VERSION = "código 4033abd (Etapa 32M.51)";
 
 export const pitch = {
   title: "The Dark Beneath",
