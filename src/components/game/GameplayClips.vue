@@ -14,11 +14,11 @@ withDefaults(defineProps<{ limit?: number }>(), { limit: 99 });
         <div class="clipe__texto">
           <h3>{{ clip.title }}</h3>
           <p class="muted">{{ clip.text }}</p>
-          <p class="clipe__meta"><StatusBadge :status="clip.status" /><span v-if="clip.speed">{{ clip.speed }}</span></p>
+          <p class="clipe__meta"><StatusBadge :status="clip.status" /><span v-if="clip.speed">{{ clip.speed }}</span><span v-if="clip.stage">gravado na {{ clip.stage }}</span></p>
         </div>
       </li>
     </ul>
-    <p class="muted nota">{{ CLIP_STAGE }}. Clipes sem som, gravados no próprio jogo; a aparência ainda muda a cada etapa.</p>
+    <p class="muted nota">{{ CLIP_STAGE }}, exceto onde indicado. Clipes sem som, gravados no próprio jogo; a aparência ainda muda a cada etapa.</p>
   </div>
 </template>
 

@@ -1,5 +1,23 @@
 [
   {
+    "slug": "capturas-novas",
+    "date": "2026-12-14",
+    "stage": "32M.51",
+    "title": "O jogo diante da câmera",
+    "summary": "Rodamos o jogo numa cópia isolada para refazer as capturas e os vídeos do site. Foi a primeira vez que a barra de cima nova apareceu em tela, e dois defeitos dela foram corrigidos na hora.",
+    "changes": [
+      "Galeria refeita: a vila, as construções, o cais, a noite, a tempestade e o Kraken saindo da enseada.",
+      "Vídeos novos de construção, coleta, habilidades, estudo, navegação e tempestade.",
+      "Barra de cima: a faixa de ferro e a flâmula da direita voltam a aparecer, e o perigo não cobre mais o tempo de partida.",
+      "Aviso de barco arremessado com a concordância certa (\"A galé foi arremessada\")."
+    ],
+    "availability": "desenvolvimento",
+    "image": {
+      "key": "galeria/vila-hud",
+      "alt": "A vila vista de cima com a barra de cima nova"
+    }
+  },
+  {
     "slug": "barra-nova-e-icone",
     "date": "2026-12-13",
     "stage": "32M.50",

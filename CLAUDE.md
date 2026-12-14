@@ -26,7 +26,7 @@ altera.
    `prefers-reduced-motion`.
 9. **Desempenho:** sem bibliotecas para efeitos simples, sem GLBs nem builds do jogo em `public/`.
 10. **Capturas:** imagens e clipes do jogo só pelo roteiro `scripts/capture/` no workspace isolado
-   (`revisoes/ws-32f2`), nunca no projeto principal nem com saves reais, e só com autorização para rodar o jogo.
+   (`revisoes/ws-capturas`: `git archive` do commit do jogo, importado, rodado por `revisoes/ws-capturas/godot.sh`), nunca no projeto principal nem com saves reais, e só com autorização para rodar o jogo.
 
 ## Acesso antecipado (desde 2026-11-21)
 

@@ -3,6 +3,7 @@ extends Node
 ## projeto principal nem nos saves reais. Monta uma vila por código (semente 42, sem criaturas sorteadas nem
 ## tempestades sozinhas, sem névoa de guerra) e enquadra cada cena.
 ##
+## 2026-12-14 (32M.50): workspace revisoes/ws-capturas (ver gravar_clipes.sh).
 ## Uso (no workspace; o roteiro e a cena são copiados para res://capturas_site/):
 ##   fotos:  godot --path . res://capturas_site/captura.tscn -- fotos <pasta>
 ##   menu:   godot --path . res://capturas_site/captura.tscn -- menu <pasta>
@@ -155,7 +156,7 @@ func console(command: String) -> String:
 func storm(on: bool) -> void:
 	var s = main.get_tree().get_first_node_in_group("storm")
 	if on:
-		s.start_storm(600.0)
+		s.start_storm(600.0, 2)  # nível 2: tempestade forte, sem o ciclone (que arranca a vila)
 		s._intensity = 1.0
 	else:
 		s.end_storm()
@@ -187,14 +188,18 @@ func setup_world() -> void:
 	main.get_node("FogOfWar").set_enabled(false)
 	var stock: Node = get_tree().root.get_node_or_null("ResourceStock")
 	for pair in [["wood", 2000], ["stone", 2000], ["iron", 800], ["food", 800]]:
-		if console("resource_add %s %d" % pair) == "" and stock != null:
-			stock._reserve[StringName(pair[0])] = int(stock._reserve.get(StringName(pair[0]), 0)) + int(pair[1])
+		if stock != null:
+			stock.add(StringName(pair[0]), int(pair[1]))
 
 
 func build_village(full: bool) -> void:
 	buildings.hq = put("res://scenes/headquarters.tscn", -7.0, 0.0)
 	buildings.house = put("res://scenes/house.tscn", -1.0, 9.0)
-	buildings.warehouse = put("res://scenes/warehouse.tscn", -1.0, -9.0)
+	# 32M.51: pontos alternativos (o primeiro às vezes cai em declive e o armazém não era posto).
+	for spot in [Vector2(-1, -9), Vector2(-3, -11), Vector2(1, -12), Vector2(-6, -8), Vector2(2, -7)]:
+		buildings.warehouse = put("res://scenes/warehouse.tscn", spot.x, spot.y)
+		if buildings.warehouse != null:
+			break
 	if full:
 		buildings.house2 = put("res://scenes/house.tscn", -10.0, 12.0)
 		buildings.house3 = put("res://scenes/house.tscn", -4.0, 17.0)
@@ -459,12 +464,15 @@ func clip_nado() -> void:
 	Engine.time_scale = 1.0
 	await physics(90)
 	hud(false)
-	camera(swimmer.global_position, 7.0, yaw_toward(to_sea) + 35.0, 46.0)
+	# 32M.51: mais longe e mais alto (a 7 m a pessoa saía do quadro e só se via o cais).
+	camera(swimmer.global_position, 13.0, yaw_toward(to_sea) + 35.0, 55.0)
 	clip_start()
 	# Câmera acompanhando quem nada (suave).
 	for i in 240:
 		var p: Vector3 = swimmer.global_position
-		rig.position = rig.position.lerp(Vector3(p.x, rig.position.y, p.z), 0.08)
+		rig.position = rig.position.lerp(Vector3(p.x, rig.position.y, p.z), 0.2)
+		if i % 60 == 0:
+			print("NADO quadro ", i, " nadando=", swimmer.is_swimming(), " pos=", p)
 		await get_tree().process_frame
 	clip_end()
 
@@ -492,15 +500,23 @@ func clip_kraken() -> void:
 	await build_village(true)
 	await at_time(300.0)
 	storm(true)
-	var bait := boat("res://scenes/galley.tscn", sea_point(28.0, 18.0, 4.0))
+	var bait := boat("res://scenes/galley.tscn", sea_point(40.0, 0.0, 6.0))
 	await physics(30)
 	var kraken := spawn_kraken_on(bait)
-	await physics(240)
+	await physics(300)
+	# 32M.51: a câmera acompanha o ataque (o barco, ou o Kraken depois que o barco some); antes ficava parada no ponto do
+	# barco já arremessado e só se viam anéis na água.
 	var focus: Vector3 = bait.global_position if is_instance_valid(bait) else kraken.global_position
-	camera(focus, 36.0, yaw_toward(-to_sea) + 160.0, 36.0)
+	camera(focus, 42.0, yaw_toward(-to_sea) + 160.0, 42.0)
 	hud(false)
 	clip_start()
-	await frames(330)
+	for i in 330:
+		if is_instance_valid(bait):
+			focus = bait.global_position
+		elif is_instance_valid(kraken):
+			focus = kraken.global_position
+		rig.position = rig.position.lerp(Vector3(focus.x, rig.position.y, focus.z), 0.05)
+		await get_tree().process_frame
 	clip_end()
 
 
